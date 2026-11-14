@@ -1,0 +1,7 @@
+{
+  "parent": "createdeco:block/catwalk_stairs_rail_left",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "2": "securitycraft_block_extend:block/palettes/catwalks/reinforced_industrial_iron_catwalk_rail"
+  }
+}

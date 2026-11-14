@@ -15,7 +15,9 @@ public record SCBEBlockLootData(
         NO_DROP,
         /** 台阶掉落 根据BlockState */
         SLAB,
-        VERTICAL_SLAB
+        VERTICAL_SLAB,
+        CREATEDECO_CATWALK_RAILING,
+        CREATEDECO_CATWALK_STAIRS
     }
     public static SCBEBlockLootData dropSelf(Supplier<? extends Block> block){
         return new SCBEBlockLootData(block, BlockLootType.DROP_SELF);

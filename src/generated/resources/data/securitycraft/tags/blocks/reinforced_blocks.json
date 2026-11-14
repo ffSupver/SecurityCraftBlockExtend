@@ -3589,6 +3589,54 @@
     {
       "id": "securitycraft_block_extend:reinforced_zinc_catwalk",
       "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_andesite_catwalk_railing",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_brass_catwalk_railing",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_iron_catwalk_railing",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_copper_catwalk_railing",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_industrial_iron_catwalk_railing",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_zinc_catwalk_railing",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_andesite_catwalk_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_brass_catwalk_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_iron_catwalk_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_copper_catwalk_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_industrial_iron_catwalk_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_zinc_catwalk_stairs",
+      "required": false
     }
   ]
 }

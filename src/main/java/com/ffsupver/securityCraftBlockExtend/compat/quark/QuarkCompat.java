@@ -280,9 +280,6 @@ public class QuarkCompat implements SCBEModCompat {
                 );
             }
         }
-        QUARK_REINFORCED_BLOCKS.forEach((originalBlock, reg) -> {
-            System.out.println(reg.getId());
-        });
     }
 
     /**

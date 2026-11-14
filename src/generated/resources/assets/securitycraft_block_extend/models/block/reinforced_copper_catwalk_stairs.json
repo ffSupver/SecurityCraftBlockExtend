@@ -1,0 +1,9 @@
+{
+  "parent": "createdeco:block/catwalk_stairs",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "2": "securitycraft_block_extend:block/palettes/catwalks/reinforced_copper_catwalk_rail",
+    "3": "securitycraft_block_extend:block/palettes/catwalks/reinforced_copper_catwalk_stairs",
+    "particle": "securitycraft_block_extend:block/palettes/catwalks/reinforced_copper_catwalk_rail"
+  }
+}

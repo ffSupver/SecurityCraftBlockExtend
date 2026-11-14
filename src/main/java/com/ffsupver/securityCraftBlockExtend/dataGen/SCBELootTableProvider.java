@@ -2,15 +2,21 @@ package com.ffsupver.securityCraftBlockExtend.dataGen;
 
 import com.ffsupver.securityCraftBlockExtend.compat.Mods;
 import com.ffsupver.securityCraftBlockExtend.registeries.SCBEBlocks;
+import com.github.talrey.createdeco.blocks.CatwalkRailingBlock;
+import com.github.talrey.createdeco.blocks.CatwalkStairBlock;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
@@ -21,6 +27,8 @@ import org.violetmoon.quark.content.building.block.VerticalSlabBlock;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+
+import static com.ffsupver.securityCraftBlockExtend.compat.create.blocks.CreateDecoReinforcedBlocks.findRailingForStairs;
 
 public class SCBELootTableProvider extends LootTableProvider {
 
@@ -52,6 +60,8 @@ public class SCBELootTableProvider extends LootTableProvider {
                     case NO_DROP -> add(block, noDrop());
                     case SLAB -> add(block,createSlabItemTable(block));
                     case VERTICAL_SLAB -> add(block,createVerticalSlabItemTable(block));
+                    case CREATEDECO_CATWALK_RAILING  -> add(block, createCatwalkRailingItemTable(block));
+                    case CREATEDECO_CATWALK_STAIRS -> add(block, createCatwalkStairsItemTable(block));
                 }
             }
         }
@@ -81,6 +91,55 @@ public class SCBELootTableProvider extends LootTableProvider {
                                             ))
                             )))
             );
+        }
+        protected LootTable.Builder createCatwalkRailingItemTable(Block pBlock) {
+            LootPoolSingletonContainer.Builder<?> entry = LootItem.lootTableItem(pBlock)
+                    .apply(SetItemCountFunction.setCount(ConstantValue.exactly(0.0F)));
+
+            for (Direction dir : BlockStateProperties.HORIZONTAL_FACING.getPossibleValues()) {
+                entry.apply(
+                        SetItemCountFunction.setCount(ConstantValue.exactly(1.0F), true)
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(pBlock)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(CatwalkRailingBlock.fromDirection(dir), true)))
+                );
+            }
+
+            return LootTable.lootTable().withPool(
+                    LootPool.lootPool()
+                            .setRolls(ConstantValue.exactly(1.0F))
+                            .add(entry)
+            );
+        }
+
+        protected LootTable.Builder createCatwalkStairsItemTable(Block pBlock) {
+            LootPool.Builder stairsPool = LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1.0F))
+                    .add(LootItem.lootTableItem(pBlock)
+                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1.0F))));
+
+            Block railingBlock = findRailingForStairs(pBlock);
+            LootPoolSingletonContainer.Builder<?> railingEntry = LootItem.lootTableItem(railingBlock)
+                    .apply(SetItemCountFunction.setCount(ConstantValue.exactly(0.0F)));
+
+            for (BooleanProperty railProp : new BooleanProperty[]{
+                    CatwalkStairBlock.RAILING_LEFT,
+                    CatwalkStairBlock.RAILING_RIGHT}) {
+                railingEntry.apply(
+                        SetItemCountFunction.setCount(ConstantValue.exactly(1.0F), true)
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(pBlock)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(railProp, true)))
+                );
+            }
+
+            LootPool.Builder railingPool = LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1.0F))
+                    .add(railingEntry);
+
+            return LootTable.lootTable()
+                    .withPool(stairsPool)
+                    .withPool(railingPool);
         }
     }
 }
