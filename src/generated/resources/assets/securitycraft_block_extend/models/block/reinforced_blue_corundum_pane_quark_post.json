@@ -1,0 +1,8 @@
+{
+  "parent": "securitycraft_block_extend:block/connected_glass_pane/post",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "edge": "quark:block/blue_corundum",
+    "pane": "quark:block/blue_corundum"
+  }
+}

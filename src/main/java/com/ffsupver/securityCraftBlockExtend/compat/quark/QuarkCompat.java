@@ -29,13 +29,15 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.*;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegisterEvent;
+import net.minecraftforge.registries.RegistryObject;
 import org.violetmoon.quark.addons.oddities.block.*;
 import org.violetmoon.quark.addons.oddities.block.pipe.BasePipeBlock;
 import org.violetmoon.quark.content.automation.block.*;
 import org.violetmoon.quark.content.building.block.*;
 import org.violetmoon.quark.content.building.module.CompressedBlocksModule;
-import org.violetmoon.quark.content.building.module.VerticalPlanksModule;
 import org.violetmoon.quark.content.tools.block.CloudBlock;
 import org.violetmoon.quark.content.tweaks.block.WaterPetalBlock;
 import org.violetmoon.quark.content.world.block.*;
@@ -137,7 +139,7 @@ public class QuarkCompat implements SCBEModCompat {
                     || block instanceof GlowShroomRingBlock || block instanceof ChorusVegetationBlock || block instanceof CrateBlock
                     || block instanceof ZetaFenceGateBlock || block instanceof ZetaFenceBlock || block instanceof RainbowLampBlock || block instanceof MudBrickLatticeBlock
                     || block instanceof MatrixEnchantingTableBlock || block instanceof RopeBlock || block instanceof MagnetBlock || block instanceof MovingMagnetizedBlock
-                    || block instanceof ZetaPaneBlock || block instanceof IronRodBlock || block instanceof ZetaTrapdoorBlock || block instanceof BasePipeBlock
+                    || block instanceof IronRodBlock || block instanceof ZetaTrapdoorBlock || block instanceof BasePipeBlock
                     || block instanceof WaterPetalBlock || block instanceof GravisandBlock || block instanceof RedstoneRandomizerBlock || block instanceof BambooMatBlock
                     || block instanceof FeedingTroughBlock || block instanceof CelebratoryLampBlock || block instanceof CutVineBlock || block instanceof TinyPotatoBlock
                     || block instanceof HugeGlowShroomBlock || block instanceof ZetaBushBlock || block instanceof ChuteBlock || block instanceof CloudBlock
@@ -214,6 +216,17 @@ public class QuarkCompat implements SCBEModCompat {
                         reg -> new SCBEBlockLootData(reg, SCBEBlockLootData.BlockLootType.DROP_SELF),
                         b->b, "translucent"
                 );
+            }else if (block instanceof ZetaPaneBlock){
+                if (!originalId.getPath().endsWith("_bars")){ // bars 缺少side,edge材质
+                    registerQuarkReinforced(
+                            name + "_quark", originalId, block,
+                            ReinforcedPaneBlock::new,
+                            SCBEBlockModelData.BlockType.CREATE_CONNECTED_PANE,
+                            SecurityCraftBlockExtend.asResource(""),// 不使用
+                            SCBEBlockLootData::dropSelf,
+                            b -> b, block instanceof PaperWallBlock ? null : "translucent"
+                    );
+                }
             }else if (block instanceof ZetaPressurePlateBlock zetaPressurePlateBlock){
                 registerQuarkReinforced(
                         name, originalId, block,
@@ -267,6 +280,9 @@ public class QuarkCompat implements SCBEModCompat {
                 );
             }
         }
+        QUARK_REINFORCED_BLOCKS.forEach((originalBlock, reg) -> {
+            System.out.println(reg.getId());
+        });
     }
 
     /**

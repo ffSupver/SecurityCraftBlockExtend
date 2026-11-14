@@ -382,8 +382,15 @@ public class SCBEBlockStateProvider extends BlockStateProvider {
 
     private void reinforcedPane(String name, ReinforcedPaneBlock block, String renderType,
                                 Map<String, ResourceLocation> textures) {
-        ResourceLocation paneTexture = textures.get("pane");
-        ResourceLocation edgeTexture = textures.get("edge");
+        Map<String, ResourceLocation> tex = resolveTextureSet(textures);
+
+        ResourceLocation paneTexture = tex.get("pane");
+        ResourceLocation edgeTexture = tex.get("edge");
+
+        if (edgeTexture == null || paneTexture == null){
+            SecurityCraftBlockExtend.LOGGER.debug("parent texture:{} textures:{}", tex, textures);
+            throw new RuntimeException("Missing texture for reinforced pane: " + name+" block: "+block);
+        }
 
         ModelFile post     = buildPaneModel(name + "_post",     SecurityCraftBlockExtend.asResource("block/connected_glass_pane/post"),     renderType, paneTexture, edgeTexture);
         ModelFile side     = buildPaneModel(name + "_side",     SecurityCraftBlockExtend.asResource("block/connected_glass_pane/side"),     renderType, paneTexture, edgeTexture);
@@ -678,7 +685,7 @@ public class SCBEBlockStateProvider extends BlockStateProvider {
      * - 不含 "parentId"：直接原样返回调用方传入的 textures（保留所有键，不丢弃）。
      * - 含 "parentId"：通过 readBlockTextures 动态读取该方块模型的最终纹理，
      *   返回 side/bottom/top 三个键（side 依次尝试 side/all/texture/particle/任意值/block/<path> 兜底，
-     *   bottom 依次尝试 bottom/end，top 依次尝试 top/end，都退化为 side）。
+     *   bottom 依次尝试 bottom/end，top 依次尝试 top/end，都退化为 side），父模型的其他纹理会保留。
      */
     private Map<String, ResourceLocation> resolveTextureSet(Map<String, ResourceLocation> textures) {
         ResourceLocation parentId = textures.get("parentId");

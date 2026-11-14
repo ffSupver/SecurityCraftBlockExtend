@@ -1429,6 +1429,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_black_corundum_pane_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_charcoal_block_quark",
       "required": false
     },
@@ -1593,6 +1597,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_light_gray_framed_glass_pane_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_oak_vertical_slab",
       "required": false
     },
@@ -1625,6 +1633,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_lime_framed_glass_pane_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_mangrove_post",
       "required": false
     },
@@ -1654,6 +1666,10 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_spruce_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_black_framed_glass_pane_quark",
       "required": false
     },
     {
@@ -1789,6 +1805,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_red_corundum_pane_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_waxed_white_corundum_quark",
       "required": false
     },
@@ -1802,6 +1822,10 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_thatch_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_violet_corundum_pane_quark",
       "required": false
     },
     {
@@ -1969,6 +1993,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_white_framed_glass_pane_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_smooth_soul_sandstone_stairs",
       "required": false
     },
@@ -1986,6 +2014,10 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_mangrove_bookshelf",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_indigo_corundum_pane_quark",
       "required": false
     },
     {
@@ -2061,6 +2093,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_framed_glass_pane_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_raw_copper_bricks_stairs",
       "required": false
     },
@@ -2133,11 +2169,23 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_blue_corundum_pane_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_ancient_log_quark",
       "required": false
     },
     {
       "id": "securitycraft_block_extend:reinforced_mossy_cobblestone_bricks_quark",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_red_framed_glass_pane_quark",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_dirty_glass_pane_quark",
       "required": false
     },
     {
@@ -2178,6 +2226,10 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_polished_dripstone_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_green_corundum_pane_quark",
       "required": false
     },
     {
@@ -2277,6 +2329,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_orange_corundum_pane_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_mossy_cobblestone_bricks_wall",
       "required": false
     },
@@ -2302,6 +2358,14 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_pink_shingles_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_white_corundum_pane_quark",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_paper_wall_quark",
       "required": false
     },
     {
@@ -2414,6 +2478,10 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_limestone_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_pink_framed_glass_pane_quark",
       "required": false
     },
     {
@@ -2569,6 +2637,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_gray_framed_glass_pane_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_stripped_ancient_wood_quark",
       "required": false
     },
@@ -2677,6 +2749,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_cyan_framed_glass_pane_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_tuff_bricks_wall",
       "required": false
     },
@@ -2686,6 +2762,10 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_cobbled_deepslate_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_yellow_framed_glass_pane_quark",
       "required": false
     },
     {
@@ -2993,6 +3073,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_purple_framed_glass_pane_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_netherrack_bricks_quark",
       "required": false
     },
@@ -3054,6 +3138,10 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_oxidized_cut_copper_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_paper_wall_big_quark",
       "required": false
     },
     {
@@ -3122,6 +3210,10 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_andesite_vertical_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_paper_wall_sakura_quark",
       "required": false
     },
     {
@@ -3213,6 +3305,14 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_light_blue_framed_glass_pane_quark",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_green_framed_glass_pane_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_bamboo_post",
       "required": false
     },
@@ -3233,6 +3333,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_brown_framed_glass_pane_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_yellow_shingles_stairs",
       "required": false
     },
@@ -3242,6 +3346,10 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_netherrack_bricks_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_yellow_corundum_pane_quark",
       "required": false
     },
     {
@@ -3309,6 +3417,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_blue_framed_glass_pane_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_green_shingles_vertical_slab",
       "required": false
     },
@@ -3334,6 +3446,10 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_stripped_acacia_post",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_orange_framed_glass_pane_quark",
       "required": false
     },
     {
@@ -3526,6 +3642,10 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_blossom_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_magenta_framed_glass_pane_quark",
       "required": false
     },
     {

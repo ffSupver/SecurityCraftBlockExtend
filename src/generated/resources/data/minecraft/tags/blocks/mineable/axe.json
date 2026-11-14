@@ -185,6 +185,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_paper_wall_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_dark_oak_ladder",
       "required": false
     },
@@ -353,11 +357,19 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_paper_wall_big_quark",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_stripped_cherry_post",
       "required": false
     },
     {
       "id": "securitycraft_block_extend:reinforced_stripped_ancient_post",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_paper_wall_sakura_quark",
       "required": false
     },
     {

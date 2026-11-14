@@ -1,0 +1,7 @@
+{
+  "parent": "securitycraft_block_extend:block/connected_glass_pane/noside",
+  "textures": {
+    "edge": "quark:block/paper_wall_top",
+    "pane": "quark:block/paper_wall"
+  }
+}

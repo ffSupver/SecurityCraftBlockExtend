@@ -1,0 +1,77 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "securitycraft_block_extend:block/reinforced_indigo_corundum_pane_quark_post"
+      }
+    },
+    {
+      "apply": {
+        "model": "securitycraft_block_extend:block/reinforced_indigo_corundum_pane_quark_side"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "securitycraft_block_extend:block/reinforced_indigo_corundum_pane_quark_noside"
+      },
+      "when": {
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "securitycraft_block_extend:block/reinforced_indigo_corundum_pane_quark_side",
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "securitycraft_block_extend:block/reinforced_indigo_corundum_pane_quark_side_alt"
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "securitycraft_block_extend:block/reinforced_indigo_corundum_pane_quark_side_alt",
+        "y": 90
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "securitycraft_block_extend:block/reinforced_indigo_corundum_pane_quark_noside_alt"
+      },
+      "when": {
+        "east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "securitycraft_block_extend:block/reinforced_indigo_corundum_pane_quark_noside_alt",
+        "y": 90
+      },
+      "when": {
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "securitycraft_block_extend:block/reinforced_indigo_corundum_pane_quark_noside",
+        "y": 270
+      },
+      "when": {
+        "west": "false"
+      }
+    }
+  ]
+}
