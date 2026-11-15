@@ -13,6 +13,7 @@
     "LinearActuatorBlockEntityAccessor",
     "PlacementInfoAccessor",
     "PressurePlateBlockAccessor",
+    "RailingBlockItemMixin",
     "TrackPlacementMixin",
     "WoodPostMixin",
     "ZetaRegistryMixin"

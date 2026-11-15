@@ -13,15 +13,17 @@ import com.github.talrey.createdeco.blocks.CatwalkStairBlock;
 import com.github.talrey.createdeco.connected.CatwalkCTBehaviour;
 import com.github.talrey.createdeco.items.CatwalkBlockItem;
 import com.github.talrey.createdeco.items.CatwalkStairBlockItem;
-import com.github.talrey.createdeco.items.RailingBlockItem;
 import com.simibubi.create.AllTags;
 import com.simibubi.create.content.decoration.palettes.ConnectedGlassPaneBlock;
 import com.simibubi.create.content.decoration.palettes.WindowBlock;
 import com.simibubi.create.foundation.block.connected.*;
 import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.tterrag.registrate.builders.BlockBuilder;
 import com.tterrag.registrate.providers.ProviderType;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
+import com.tterrag.registrate.util.nullness.NonNullFunction;
+import net.geforcemods.securitycraft.api.IReinforcedBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedGlassBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedPaneBlock;
 import net.minecraft.core.Direction;
@@ -29,6 +31,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
 
@@ -145,79 +148,53 @@ public class CreateDecoReinforcedBlocks {
         REINFORCED_WINDOW_PANES.put(metalN, reinforcedWindow);
     }
     private static void registerReinforcedCatwalk(String metal) {
-        String regName = "reinforced_" + metal.toLowerCase(Locale.ROOT).replace(" ", "_") + "_catwalk";
-        ResourceLocation catwalkTexture = SecurityCraftBlockExtend.asResource(
-                "block/palettes/catwalks/reinforced_" + metal.toLowerCase(Locale.ROOT).replace(" ", "_") + "_catwalk");
-        ResourceLocation catwalkModel = SecurityCraftBlockExtend.asResource("block/" + regName);
+        String regName = reinforcedRegName(metal, "catwalk");
+        ResourceLocation texture = catwalkTex(metal, "catwalk");
+        ResourceLocation model   = SecurityCraftBlockExtend.asResource("block/" + regName);
 
-        BlockEntry<CatwalkBlock> vanillaCatwalk = BlockRegistry.CATWALKS.get(metal);
+        BlockEntry<CatwalkBlock> vanilla = BlockRegistry.CATWALKS.get(metal);
 
-        BlockEntry<ReinforcedCatwalkBlock> entry = REGISTRATE
-                .block(regName, p -> new ReinforcedCatwalkBlock(
-                        p, vanillaCatwalk.get()))
-                .properties(props -> props
-                        .strength(5.0F, Float.MAX_VALUE)
-                        .requiresCorrectToolForDrops()
-                        .noOcclusion()
-                        .sound(SoundType.NETHERITE_BLOCK))
-                .setData(ProviderType.LOOT, NonNullBiConsumer.noop())
-                .setData(ProviderType.LANG,NonNullBiConsumer.noop())
-                .setData(ProviderType.BLOCK_TAGS, NonNullBiConsumer.noop())
+        BlockEntry<ReinforcedCatwalkBlock> entry = baseCatwalkBlock(regName,
+                p -> new ReinforcedCatwalkBlock(p, vanilla.get()))
                 .blockstate((ctx, prov) -> {
-                    ResourceLocation parent = CreateDecoMod.id("block/catwalk_top");
                     prov.models()
-                            .withExistingParent(ctx.getName(), parent)
-                            .texture("2", catwalkTexture)
-                            .texture("particle", catwalkTexture)
+                            .withExistingParent(ctx.getName(), CreateDecoMod.id("block/catwalk_top"))
+                            .texture("2", texture)
+                            .texture("particle", texture)
                             .renderType("cutout_mipped");
                     prov.getVariantBuilder(ctx.get()).forAllStates(state ->
                             ConfiguredModel.builder()
-                                    .modelFile(prov.models().getExistingFile(catwalkModel))
+                                    .modelFile(prov.models().getExistingFile(model))
                                     .build());
                 })
-                .item(CatwalkBlockItem::new).properties((p) -> metal.equals("Netherite") ? p.fireResistant() : p)
-                .model((ctx, prov) -> prov.withExistingParent(
-                        ctx.getName(), ResourceLocation.tryBuild(ResourceLocation.DEFAULT_NAMESPACE, "block/template_trapdoor_bottom"))
-                        .texture("texture",catwalkTexture)
-                )
+                .item(CatwalkBlockItem::new)
+                .properties(p -> metal.equals("Netherite") ? p.fireResistant() : p)
+                .model((ctx, prov) -> prov.withExistingParent(ctx.getName(),
+                                ResourceLocation.tryBuild(ResourceLocation.DEFAULT_NAMESPACE,
+                                        "block/template_trapdoor_bottom"))
+                        .texture("texture", texture))
                 .build()
                 .onRegister(CreateRegistrate.connectedTextures(
-                        () -> new CatwalkCTBehaviour(REINFORCED_CATWALK_TOPS.get(metal))
-                ))
+                        () -> new CatwalkCTBehaviour(REINFORCED_CATWALK_TOPS.get(metal))))
                 .register();
 
-        SCBEBlocks.registerReinforcedBlockMapping(entry,entry);
-
-        REINFORCED_CATWALKS.put(metal, entry);
+        finishCatwalkBlock(entry,entry, metal, REINFORCED_CATWALKS);
     }
 
     private static void registerReinforcedCatwalkRailing(String metal) {
-        String metalName = metal.toLowerCase(Locale.ROOT).replace(" ", "_");
-        String regName = "reinforced_" + metalName + "_catwalk_railing";
+        String regName = reinforcedRegName(metal, "catwalk_railing");
+        ResourceLocation texture = catwalkTex(metal, "catwalk_rail");
+        ResourceLocation model   = SecurityCraftBlockExtend.asResource("block/" + regName);
 
-        ResourceLocation railingTexture = SecurityCraftBlockExtend.asResource(
-                "block/palettes/catwalks/reinforced_" + metalName + "_catwalk_rail");
-        ResourceLocation railingModel = SecurityCraftBlockExtend.asResource("block/" + regName);
+        BlockEntry<CatwalkRailingBlock> vanilla = BlockRegistry.CATWALK_RAILINGS.get(metal);
 
-        BlockEntry<CatwalkRailingBlock> vanillaRailing = BlockRegistry.CATWALK_RAILINGS.get(metal);
-
-        BlockEntry<ReinforcedCatwalkRailingBlock> entry = REGISTRATE
-                .block(regName, p -> new ReinforcedCatwalkRailingBlock(
-                        p, vanillaRailing.get()))
-                .properties(props -> props
-                        .strength(5.0F, Float.MAX_VALUE)
-                        .requiresCorrectToolForDrops()
-                        .noOcclusion()
-                        .sound(SoundType.NETHERITE_BLOCK))
-                .setData(ProviderType.LOOT, NonNullBiConsumer.noop())
-                .setData(ProviderType.LANG, NonNullBiConsumer.noop())
-                .setData(ProviderType.BLOCK_TAGS, NonNullBiConsumer.noop())
+        BlockEntry<ReinforcedCatwalkRailingBlock> entry = baseCatwalkBlock(regName,
+                p -> new ReinforcedCatwalkRailingBlock(p, vanilla.get()))
                 .blockstate((ctx, prov) -> {
-                    ResourceLocation parent = CreateDecoMod.id( "block/catwalk_rail");
                     prov.models()
-                            .withExistingParent(ctx.getName(), parent)
-                            .texture("3", railingTexture)
-                            .texture("particle", railingTexture)
+                            .withExistingParent(ctx.getName(), CreateDecoMod.id("block/catwalk_rail"))
+                            .texture("3", texture)
+                            .texture("particle", texture)
                             .renderType("translucent");
 
                     var multipart = prov.getMultipartBuilder(ctx.get());
@@ -229,53 +206,38 @@ public class CreateDecoReinforcedBlocks {
                             default    -> 0; // WEST
                         };
                         multipart.part()
-                                .modelFile(prov.models().getExistingFile(railingModel))
+                                .modelFile(prov.models().getExistingFile(model))
                                 .rotationY(y)
                                 .addModel()
                                 .condition(CatwalkRailingBlock.fromDirection(dir), true)
                                 .end();
                     }
                 })
-                .item(RailingBlockItem::new)
+                .item(ReinforcedRailingBlockItem::new)
                 .properties(p -> metal.equals("Netherite") ? p.fireResistant() : p)
-                .model((ctx, prov) -> prov.withExistingParent(
-                                ctx.getName(), ResourceLocation.tryBuild("createdeco", "block/catwalk_rail"))
-                        .texture("3", railingTexture)
-                        .texture("particle", railingTexture))
+                .model((ctx, prov) -> prov.withExistingParent(ctx.getName(),
+                                CreateDecoMod.id("block/catwalk_rail"))
+                        .texture("3", texture)
+                        .texture("particle", texture))
                 .build()
                 .register();
 
-        SCBEBlocks.registerReinforcedBlockMapping(entry, entry);
-
-        REINFORCED_CATWALK_RAILINGS.put(metal, entry);
+        finishCatwalkBlock(entry,entry, metal, REINFORCED_CATWALK_RAILINGS);
     }
 
     private static void registerReinforcedCatwalkStairs(String metal) {
-        String metalName = metal.toLowerCase(Locale.ROOT).replace(" ", "_");
-        String regName = "reinforced_" + metalName + "_catwalk_stairs";
+        String regName = reinforcedRegName(metal, "catwalk_stairs");
+        ResourceLocation stairsTexture  = catwalkTex(metal, "catwalk_stairs");
+        ResourceLocation railingTexture = catwalkTex(metal, "catwalk_rail");
 
-        ResourceLocation stairsTexture = SecurityCraftBlockExtend.asResource(
-                "block/palettes/catwalks/reinforced_" + metalName + "_catwalk_stairs");
-        ResourceLocation railingTexture = SecurityCraftBlockExtend.asResource(
-                "block/palettes/catwalks/reinforced_" + metalName + "_catwalk_rail");
-        ResourceLocation stairsModel = SecurityCraftBlockExtend.asResource("block/" + regName);
-        ResourceLocation stairsRailLeftM  = SecurityCraftBlockExtend.asResource("block/" + regName + "_rail_left");
-        ResourceLocation stairsRailRightM = SecurityCraftBlockExtend.asResource("block/" + regName + "_rail_right");
+        ResourceLocation model           = SecurityCraftBlockExtend.asResource("block/" + regName);
+        ResourceLocation modelRailLeft   = SecurityCraftBlockExtend.asResource("block/" + regName + "_rail_left");
+        ResourceLocation modelRailRight  = SecurityCraftBlockExtend.asResource("block/" + regName + "_rail_right");
 
+        BlockEntry<CatwalkStairBlock> vanilla = BlockRegistry.CATWALK_STAIRS.get(metal);
 
-        BlockEntry<CatwalkStairBlock> vanillaStairs = BlockRegistry.CATWALK_STAIRS.get(metal);
-
-        BlockEntry<ReinforcedCatwalkStairBlock> entry = REGISTRATE
-                .block(regName, p -> new ReinforcedCatwalkStairBlock(
-                        p, vanillaStairs.get(),metal))
-                .properties(props -> props
-                        .strength(5.0F, Float.MAX_VALUE)
-                        .requiresCorrectToolForDrops()
-                        .noOcclusion()
-                        .sound(SoundType.NETHERITE_BLOCK))
-                .setData(ProviderType.LOOT, NonNullBiConsumer.noop())
-                .setData(ProviderType.LANG, NonNullBiConsumer.noop())
-                .setData(ProviderType.BLOCK_TAGS, NonNullBiConsumer.noop())
+        BlockEntry<ReinforcedCatwalkStairBlock> entry = baseCatwalkBlock(regName,
+                p -> new ReinforcedCatwalkStairBlock(p, vanilla.get(), "reinforced_" + metal))
                 .blockstate((ctx, prov) -> {
                     prov.models()
                             .withExistingParent(ctx.getName(), CreateDecoMod.id("block/catwalk_stairs"))
@@ -283,13 +245,11 @@ public class CreateDecoReinforcedBlocks {
                             .texture("3", stairsTexture)
                             .texture("particle", railingTexture)
                             .renderType("translucent");
-
                     prov.models()
                             .withExistingParent(ctx.getName() + "_rail_left",
                                     CreateDecoMod.id("block/catwalk_stairs_rail_left"))
                             .texture("2", railingTexture)
                             .renderType("translucent");
-
                     prov.models()
                             .withExistingParent(ctx.getName() + "_rail_right",
                                     CreateDecoMod.id("block/catwalk_stairs_rail_right"))
@@ -304,26 +264,20 @@ public class CreateDecoReinforcedBlocks {
                             case SOUTH -> 180;
                             default    -> 270; // WEST
                         };
-
                         multipart.part()
-                                .modelFile(prov.models().getExistingFile(stairsModel))
-                                .rotationY(y)
-                                .addModel()
+                                .modelFile(prov.models().getExistingFile(model))
+                                .rotationY(y).addModel()
                                 .condition(BlockStateProperties.HORIZONTAL_FACING, dir)
                                 .end();
-
                         multipart.part()
-                                .modelFile(prov.models().getExistingFile(stairsRailLeftM))
-                                .rotationY(y)
-                                .addModel()
+                                .modelFile(prov.models().getExistingFile(modelRailLeft))
+                                .rotationY(y).addModel()
                                 .condition(BlockStateProperties.HORIZONTAL_FACING, dir)
                                 .condition(CatwalkStairBlock.RAILING_LEFT, true)
                                 .end();
-
                         multipart.part()
-                                .modelFile(prov.models().getExistingFile(stairsRailRightM))
-                                .rotationY(y)
-                                .addModel()
+                                .modelFile(prov.models().getExistingFile(modelRailRight))
+                                .rotationY(y).addModel()
                                 .condition(BlockStateProperties.HORIZONTAL_FACING, dir)
                                 .condition(CatwalkStairBlock.RAILING_RIGHT, true)
                                 .end();
@@ -331,13 +285,11 @@ public class CreateDecoReinforcedBlocks {
                 })
                 .item(CatwalkStairBlockItem::new)
                 .properties(p -> metal.equals("Netherite") ? p.fireResistant() : p)
-                .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), stairsModel))
+                .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), model))
                 .build()
                 .register();
 
-        SCBEBlocks.registerReinforcedBlockMapping(entry, entry);
-
-        REINFORCED_CATWALK_STAIRS.put(metal, entry);
+        finishCatwalkBlock(entry,entry, metal, REINFORCED_CATWALK_STAIRS);
     }
 
     public static List<SCBEBlockLootData> getBlockLootData() {
@@ -349,7 +301,7 @@ public class CreateDecoReinforcedBlocks {
                 entry -> blockLootData.add(new SCBEBlockLootData(entry,SCBEBlockLootData.BlockLootType.CREATEDECO_CATWALK_RAILING))
         );
         CreateDecoReinforcedBlocks.REINFORCED_CATWALK_STAIRS.values().forEach(
-                entry -> blockLootData.add(SCBEBlockLootData.dropSelf(entry))
+                entry -> blockLootData.add(new SCBEBlockLootData(entry,SCBEBlockLootData.BlockLootType.CREATEDECO_CATWALK_STAIRS))
         );
         return blockLootData;
     }
@@ -406,5 +358,41 @@ public class CreateDecoReinforcedBlocks {
         }
         throw new IllegalStateException(
                 "No matching reinforced catwalk railing for stairs block: " + stairsBlock);
+    }
+
+    /** metal -> 注册名中使用的下划线小写串 */
+    private static String metalName(String metal) {
+        return metal.toLowerCase(Locale.ROOT).replace(" ", "_");
+    }
+
+    /** reinforced_<metal>_<suffix> */
+    private static String reinforcedRegName(String metal, String suffix) {
+        return "reinforced_" + metalName(metal) + "_" + suffix;
+    }
+
+    /** block/palettes/catwalks/reinforced_<metal>_<suffix> 纹理路径 */
+    private static ResourceLocation catwalkTex(String metal, String suffix) {
+        return SecurityCraftBlockExtend.asResource(
+                "block/palettes/catwalks/reinforced_" + metalName(metal) + "_" + suffix);
+    }
+
+    /** 通用的注册前段：block(regName, factory) + properties + 三个 noop data */
+    private static <B extends Block> BlockBuilder<B, CreateRegistrate> baseCatwalkBlock(
+            String regName,
+            NonNullFunction<BlockBehaviour.Properties, B> factory) {
+        return REGISTRATE.block(regName, factory)
+                .properties(props -> props
+                        .strength(5.0F, Float.MAX_VALUE)
+                        .requiresCorrectToolForDrops()
+                        .noOcclusion()
+                        .sound(SoundType.NETHERITE_BLOCK))
+                .setData(ProviderType.LOOT,      NonNullBiConsumer.noop())
+                .setData(ProviderType.LANG,      NonNullBiConsumer.noop())
+                .setData(ProviderType.BLOCK_TAGS, NonNullBiConsumer.noop());
+    }
+    /** 收尾：方块映射 + 放入对应 Map */
+    private static <B extends Block,R extends IReinforcedBlock> void finishCatwalkBlock(Supplier<R> reinforced, BlockEntry<B> entry, String metal, Map<String, BlockEntry<B>> map) {
+        SCBEBlocks.registerReinforcedBlockMapping(reinforced, entry);
+        map.put(metal, entry);
     }
 }
