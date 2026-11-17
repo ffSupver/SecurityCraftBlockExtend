@@ -137,6 +137,198 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_exposed_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_exposed_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_exposed_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_weathered_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_weathered_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_weathered_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_oxidized_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_oxidized_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_oxidized_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_exposed_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_exposed_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_exposed_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_weathered_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_weathered_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_weathered_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_oxidized_copper_shingles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_oxidized_copper_shingle_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_oxidized_copper_shingle_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_exposed_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_exposed_copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_exposed_copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_weathered_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_weathered_copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_weathered_copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_oxidized_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_oxidized_copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_oxidized_copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_exposed_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_exposed_copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_exposed_copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_weathered_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_weathered_copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_weathered_copper_tile_slab",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_oxidized_copper_tiles",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_oxidized_copper_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_waxed_oxidized_copper_tile_slab",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_cut_diorite",
       "required": false
     },

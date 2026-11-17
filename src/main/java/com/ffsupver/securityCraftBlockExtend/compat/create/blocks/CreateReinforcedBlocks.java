@@ -16,10 +16,12 @@ import com.simibubi.create.AllSpriteShifts;
 import com.simibubi.create.AllTags;
 import com.simibubi.create.Create;
 import com.simibubi.create.api.stress.BlockStressValues;
+import com.simibubi.create.content.decoration.RoofBlockCTBehaviour;
 import com.simibubi.create.content.decoration.palettes.*;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.simibubi.create.content.trains.track.TrackRenderer;
 import com.simibubi.create.content.trains.track.TrackVisual;
+import com.simibubi.create.foundation.block.CopperBlockSet;
 import com.simibubi.create.foundation.block.connected.*;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.tterrag.registrate.builders.BlockBuilder;
@@ -34,18 +36,17 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.eventbus.api.IEventBus;
 
 import java.util.*;
-import java.util.function.Consumer;
-import java.util.function.Function;
-import java.util.function.Supplier;
-import java.util.function.UnaryOperator;
+import java.util.function.*;
 
 import static com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedTrack.ReinforcedTrack.REINFORCED_TRACK_MATERIAL;
 import static com.ffsupver.securityCraftBlockExtend.dataGen.SCBEBlockModelData.BlockType.*;
 import static com.simibubi.create.content.decoration.palettes.PaletteBlockPattern.LAYERED;
+import static com.simibubi.create.foundation.block.CopperBlockSet.getWeatherStatePrefix;
 
 public class CreateReinforcedBlocks {
     public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(SecurityCraftBlockExtend.MODID);
@@ -275,6 +276,89 @@ public class CreateReinforcedBlocks {
             .validBlocks(REINFORCED_TRACK)
             .renderer(()-> TrackRenderer::new)
             .register();
+
+    public static final Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> REINFORCED_COPPER_SHINGLES = registerCopperShingles(AllBlocks.COPPER_SHINGLES,false, AllSpriteShifts.COPPER_SHINGLES::get,"copper_roof_top");
+    public static final Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> REINFORCED_WAXED_COPPER_SHINGLES = registerCopperShingles(AllBlocks.COPPER_SHINGLES,true,AllSpriteShifts.COPPER_SHINGLES::get,"copper_roof_top");
+    public static final Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> REINFORCED_COPPER_TILES = registerCopperShingles(AllBlocks.COPPER_TILES,false, AllSpriteShifts.COPPER_TILES::get,"copper_roof_top");
+    public static final Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> REINFORCED_WAXED_COPPER_TILES = registerCopperShingles(AllBlocks.COPPER_TILES,true, AllSpriteShifts.COPPER_TILES::get,"copper_roof_top");
+
+    private static Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> registerCopperShingles(CopperBlockSet copperBlockSet,boolean waxed, Function<WeatheringCopper.WeatherState,CTSpriteShiftEntry> connectTexture,String endTextureS){
+        Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> reinforcedBlocks = new HashMap<>();
+        for (WeatheringCopper.WeatherState state : WeatheringCopper.WeatherState.values()) {
+            Map<CopperBlockSet.Variant<? extends Block>,BlockEntry<? extends Block>> reinforcedWBlocks = new HashMap<>();
+            ResourceLocation endTexture = Create.asResource("block/copper/"+getWeatherStatePrefix(state)+endTextureS);
+            Consumer<BlockBuilder<? extends Block,CreateRegistrate>> addConnectTexture = builder->{
+                builder.onRegister(block->CreateRegistrate.connectedTextures(()->new RoofBlockCTBehaviour(connectTexture.apply(state))).accept(block));
+            };
+
+
+            CopperBlockSet.BlockVariant blockVariant = CopperBlockSet.BlockVariant.INSTANCE;
+            BlockEntry<?> blockEntry = copperBlockSet.get(blockVariant,state,waxed);
+            ResourceLocation originalId = blockEntry.getId();
+            String reinforcedBlockId = "reinforced_" + originalId.getPath();
+            ResourceLocation sideTexture = Create.asResource("block/copper/"+originalId.getPath().replace("waxed_",""));
+            BlockEntry<BaseReinforcedBlock> reinforcedBlock = registerCopperShinglesBlock(
+                    blockVariant,copperBlockSet,state,waxed,
+                    (id,vanillaBlock)->registerReinforcedBlock(id, vanillaBlock::get,addConnectTexture::accept),
+                    reg->new SCBEBlockModelData(reinforcedBlockId,reg,"block/reinforced_cube_column", Map.of(
+                    "end",endTexture,
+                    "side",sideTexture
+                    )),SCBEBlockLootData::dropSelf
+            );
+            reinforcedWBlocks.put(blockVariant, reinforcedBlock);
+
+
+            CopperBlockSet.StairVariant stairVariant = CopperBlockSet.StairVariant.INSTANCE;
+            BlockEntry<ReinforcedStairsBlock> reinforcedStairBlock = registerCopperShinglesBlock(
+                    stairVariant,copperBlockSet,state,waxed,
+                    (id,vanillaBlock)->registerReinforcedStairBlock(id, vanillaBlock::get,addConnectTexture::accept),
+                    reg->new SCBEBlockModelData(reg.getId().getPath(),reg,"这个参数不使用",Map.of(
+                            "bottom",endTexture,"top",endTexture,"side",sideTexture
+                    ),STAIRS),SCBEBlockLootData::dropSelf
+            );
+            reinforcedWBlocks.put(stairVariant, reinforcedStairBlock);
+
+
+            CopperBlockSet.SlabVariant slabVariant = CopperBlockSet.SlabVariant.INSTANCE;
+            BlockEntry<ReinforcedSlabBlock> reinforcedSlabBlock = registerCopperShinglesBlock(
+                    slabVariant,copperBlockSet,state,waxed,
+                    (id,vanillaBlock)->registerReinforcedSlabBlock(id, vanillaBlock::get,addConnectTexture::accept),
+                    reg->new SCBEBlockModelData(reg.getId().getPath(),reg,"这个参数不使用", Map.of(
+                            "bottom",endTexture,"top",endTexture,"side",sideTexture
+                    ),SLAB),reg->new SCBEBlockLootData(reg, SCBEBlockLootData.BlockLootType.SLAB)
+            );
+            reinforcedWBlocks.put(slabVariant, reinforcedSlabBlock);
+
+
+            reinforcedBlocks.put(state, reinforcedWBlocks);
+        }
+        return reinforcedBlocks;
+    }
+
+    private static <T extends Block> BlockEntry<T> registerCopperShinglesBlock(
+            CopperBlockSet.Variant<?> variant,
+            CopperBlockSet copperBlockSet, WeatheringCopper.WeatherState state, boolean waxed,
+            BiFunction<String,BlockEntry<?>, BlockEntry<T>> createEntry,
+            Function<BlockEntry<T>,SCBEBlockModelData> modelData,
+            Function<BlockEntry<T>,SCBEBlockLootData> lootData
+    ){
+        BlockEntry<?> blockEntry = copperBlockSet.get(variant,state,waxed);
+        ResourceLocation originalBlockId = blockEntry.getId();
+        String reinforcedBlockId = "reinforced_" + originalBlockId.getPath();
+        BlockEntry<T> reg = createEntry.apply(reinforcedBlockId,blockEntry);
+        blockModelData.add(modelData.apply(reg));
+        blockLootData.add(lootData.apply(reg));
+        blockTagData.add(SCBEBlockTagData.mineWithPickaxe(reg::get));
+        return reg;
+    }
+
+    private static void addCopperToCreativeTab(Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> cMap){
+        cMap.forEach((w,eMap)->{
+            eMap.forEach((v,reg)->{
+                creativeTabItems.add(reg::get);
+            });
+        });
+    }
 
     public static void registerPaletteStoneBlocks(AllPaletteStoneTypes stoneTypes) {
         registerPaletteStoneBlocks(stoneTypes,false,false);
@@ -751,12 +835,18 @@ public class CreateReinforcedBlocks {
         return blockEntry;
     }
     public static BlockEntry<ReinforcedStairsBlock> registerReinforcedStairBlock(String name, Supplier<Block> vanillaBlock) {
-        BlockEntry<ReinforcedStairsBlock> blockEntry =  registerReinforcedBlock(name, (p) -> new ReinforcedStairsBlock(SCBEBlocks.reinforcedCopy(vanillaBlock.get(), UnaryOperator.identity()), vanillaBlock.get()));
+        return registerReinforcedStairBlock(name,vanillaBlock,b->{});
+    }
+    public static BlockEntry<ReinforcedStairsBlock> registerReinforcedStairBlock(String name, Supplier<Block> vanillaBlock,Consumer<BlockBuilder<ReinforcedStairsBlock, CreateRegistrate>> blockBuilderConsumer) {
+        BlockEntry<ReinforcedStairsBlock> blockEntry =  registerReinforcedBlock(name, (p) -> new ReinforcedStairsBlock(SCBEBlocks.reinforcedCopy(vanillaBlock.get(), UnaryOperator.identity()), vanillaBlock.get()),blockBuilderConsumer);
         SCBEBlocks.registerReinforcedBlockMapping(blockEntry,blockEntry);
         return blockEntry;
     }
     public static BlockEntry<ReinforcedSlabBlock> registerReinforcedSlabBlock(String name, Supplier<Block> vanillaBlock) {
-        BlockEntry<ReinforcedSlabBlock> blockEntry =  registerReinforcedBlock(name, (p) -> new ReinforcedSlabBlock(SCBEBlocks.reinforcedCopy(vanillaBlock.get(), UnaryOperator.identity()), vanillaBlock.get()));
+        return registerReinforcedSlabBlock(name,vanillaBlock,b->{});
+    }
+    public static BlockEntry<ReinforcedSlabBlock> registerReinforcedSlabBlock(String name, Supplier<Block> vanillaBlock,Consumer<BlockBuilder<ReinforcedSlabBlock, CreateRegistrate>> blockBuilderConsumer) {
+        BlockEntry<ReinforcedSlabBlock> blockEntry =  registerReinforcedBlock(name, (p) -> new ReinforcedSlabBlock(SCBEBlocks.reinforcedCopy(vanillaBlock.get(), UnaryOperator.identity()), vanillaBlock.get()),blockBuilderConsumer);
         SCBEBlocks.registerReinforcedBlockMapping(blockEntry,blockEntry);
         return blockEntry;
     }
@@ -825,6 +915,10 @@ public class CreateReinforcedBlocks {
                 REINFORCED_MECHANICAL_PISTON_BLOCK::get,
                 REINFORCED_TRACK::get
         ));
+        addCopperToCreativeTab(REINFORCED_COPPER_SHINGLES);
+        addCopperToCreativeTab(REINFORCED_WAXED_COPPER_SHINGLES);
+        addCopperToCreativeTab(REINFORCED_COPPER_TILES);
+        addCopperToCreativeTab(REINFORCED_WAXED_COPPER_TILES);
         return creativeTabItems;
     }
 
