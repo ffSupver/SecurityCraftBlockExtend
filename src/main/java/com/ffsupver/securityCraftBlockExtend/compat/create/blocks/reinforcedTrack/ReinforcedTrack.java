@@ -23,9 +23,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.MinecraftForge;
 
-import java.util.concurrent.atomic.AtomicReference;
-
 import static com.ffsupver.securityCraftBlockExtend.compat.create.blocks.CreateReinforcedBlocks.REINFORCED_TRACK;
+import static com.ffsupver.securityCraftBlockExtend.util.OwnerUtil.canInteract;
 import static net.geforcemods.securitycraft.blocks.OwnableBlock.getStoredDestroyTime;
 import static net.geforcemods.securitycraft.blocks.OwnableBlock.withReinforcedDestroyTime;
 
@@ -67,16 +66,6 @@ public class ReinforcedTrack extends TrackBlock {
 
     private boolean canBeWrenched(UseOnContext context){
         return canInteract(context.getLevel(),context.getClickedPos(),context.getPlayer());
-    }
-
-    private boolean canInteract(Level level,BlockPos pos,Player player){
-        AtomicReference<Owner> owner = new AtomicReference<>();
-        withBlockEntityDo(level,pos,be-> {
-            if (be instanceof ReinforcedTrackEntity reinforcedTrackEntity){
-                owner.set(reinforcedTrackEntity.getOwner());
-            }
-        });
-        return owner.get() != null && owner.get().isTreatedTheSameAs(new Owner(player));
     }
 
     @Override

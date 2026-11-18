@@ -7,6 +7,7 @@ import com.ffsupver.securityCraftBlockExtend.registeries.SCBEBlocks;
 import com.github.talrey.createdeco.BlockRegistry;
 import com.github.talrey.createdeco.CreateDecoMod;
 import com.github.talrey.createdeco.ItemRegistry;
+import com.github.talrey.createdeco.blocks.CageLampBlock;
 import com.github.talrey.createdeco.blocks.CatwalkBlock;
 import com.github.talrey.createdeco.blocks.CatwalkRailingBlock;
 import com.github.talrey.createdeco.blocks.CatwalkStairBlock;
@@ -28,12 +29,15 @@ import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedGlassBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedPaneBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraftforge.client.model.generators.BlockModelBuilder;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
+import net.minecraftforge.client.model.generators.ModelBuilder;
 
 import java.util.*;
 import java.util.function.Supplier;
@@ -50,6 +54,7 @@ public class CreateDecoReinforcedBlocks {
     public static final Map<String, BlockEntry<ReinforcedCatwalkStairBlock>> REINFORCED_CATWALK_STAIRS = new HashMap<>();
     public static final Map<String, BlockEntry<ReinforcedGlassBlock>> REINFORCED_WINDOWS = new HashMap<>();
     public static final Map<String, BlockEntry<ReinforcedPaneBlock>> REINFORCED_WINDOW_PANES = new HashMap<>();
+    public static final Map<String, Map<DyeColor,BlockEntry<ReinforcedCageLampBlock>>> REINFORCED_CAGE_LAMPS = new HashMap<>();
     static {
         List<String> metals = new ArrayList<>(ItemRegistry.METAL_TYPES.keySet());
         for (String metal : metals) {
@@ -66,6 +71,10 @@ public class CreateDecoReinforcedBlocks {
         metals.forEach(CreateDecoReinforcedBlocks::registerReinforcedCatwalk);
         metals.forEach(CreateDecoReinforcedBlocks::registerReinforcedCatwalkRailing);
         metals.forEach(CreateDecoReinforcedBlocks::registerReinforcedCatwalkStairs);
+        metals.forEach(m->registerReinforcedCageLamp(m,BlockRegistry.GREEN_CAGE_LAMPS,DyeColor.GREEN));
+        metals.forEach(m->registerReinforcedCageLamp(m,BlockRegistry.YELLOW_CAGE_LAMPS,DyeColor.YELLOW));
+        metals.forEach(m->registerReinforcedCageLamp(m,BlockRegistry.RED_CAGE_LAMPS,DyeColor.RED));
+        metals.forEach(m->registerReinforcedCageLamp(m,BlockRegistry.BLUE_CAGE_LAMPS,DyeColor.BLUE));
 
         registerDecoReinforcedWindow(BlockRegistry.ANDESITE_WINDOW, "andesite");
         registerDecoReinforcedWindow(BlockRegistry.COPPER_WINDOW, "copper");
@@ -81,6 +90,75 @@ public class CreateDecoReinforcedBlocks {
         registerDecoReinforcedWindowPane(BlockRegistry.ZINC_WINDOW_PANE, "zinc");
     }
     public static void register(){}
+    private static void registerReinforcedCageLamp(String metal, Map<String,BlockEntry<CageLampBlock>> cageLamp, DyeColor color){
+        ResourceLocation reinforcedCageLampModelId    = SecurityCraftBlockExtend.asResource("block/reinforced_cage_lamp");
+        String reinforcedLampName = reinforcedRegName(color.getName() + "_" + metal, "lamp");
+
+        BlockEntry<CageLampBlock> originalLampEntry = cageLamp.get(metal);
+        BlockEntry<ReinforcedCageLampBlock> reinforcedLampEntry = REGISTRATE
+                .block(reinforcedLampName, p -> new ReinforcedCageLampBlock(p, originalLampEntry))
+                .initialProperties(originalLampEntry)
+                .properties(p -> p.explosionResistance(Float.MAX_VALUE))
+                .setData(ProviderType.LOOT,      NonNullBiConsumer.noop())
+                .setData(ProviderType.LANG,      NonNullBiConsumer.noop())
+                .setData(ProviderType.BLOCK_TAGS, NonNullBiConsumer.noop())
+                .blockstate((ctx,prov) -> {
+                    String reinforcedLampNameOff = reinforcedLampName + "off";
+                    String lightTexture = switch (color){
+                        case BLUE -> "block/palettes/cage_lamp/light_soul";
+                        case RED -> "block/palettes/cage_lamp/light_redstone";
+                        case YELLOW -> "block/palettes/cage_lamp/light_default";
+                        default -> "block/palettes/cage_lamp/light_green"; // Green
+                    };
+                    ResourceLocation cageTexture = CreateDecoMod.id("block/palettes/cage_lamp/" + metalName(metal) + "_lamp");
+
+                    // ---- 亮灯模型 ----
+                    ModelBuilder<BlockModelBuilder> on = prov.models().withExistingParent(reinforcedLampName, reinforcedCageLampModelId)
+                            .texture("lamp", CreateDecoMod.id(lightTexture))
+                            .texture("cage", cageTexture)
+                            .texture("particle", cageTexture)
+                            .renderType("cutout_mipped");
+
+                    // ---- 熄灭模型 ----
+                    ModelBuilder<BlockModelBuilder> off = prov.models().withExistingParent(reinforcedLampNameOff, reinforcedCageLampModelId)
+                            .texture("lamp", CreateDecoMod.id(lightTexture + "_off"))
+                            .texture("cage", cageTexture)
+                            .texture("particle", cageTexture)
+                            .renderType("cutout_mipped");
+
+                    // ---- 变体：facing × inverted × lit × waterlogged ----
+                    prov.getVariantBuilder(ctx.get()).forAllStates(state -> {
+                        Direction facing = state.getValue(BlockStateProperties.FACING);
+                        boolean   lit    = state.getValue(BlockStateProperties.LIT);
+
+                        int xRot, yRot;
+                        switch (facing) {
+                            case UP    -> { xRot = 0;   yRot = 0;   }
+                            case DOWN  -> { xRot = 180; yRot = 0;   }
+                            case NORTH -> { xRot = 90;  yRot = 0;   }
+                            case SOUTH -> { xRot = 90;  yRot = 180; }
+                            case EAST  -> { xRot = 90;  yRot = 90;  }
+                            case WEST  -> { xRot = 90;  yRot = -90; }
+                            default    -> { xRot = 0;   yRot = 0;   }
+                        }
+
+                        return ConfiguredModel.builder()
+                                .modelFile(prov.models().getExistingFile(lit ? on.getLocation() : off.getLocation()))
+                                .rotationX(xRot)
+                                .rotationY(yRot)
+                                .build();
+                    });
+                })
+                .item()
+                .build()
+                .register();
+
+        SCBEBlocks.registerReinforcedBlockMapping(reinforcedLampEntry,reinforcedLampEntry);
+        SCBEBlocks.registerReinforcedTintBlock(reinforcedLampEntry);
+
+        REINFORCED_CAGE_LAMPS.putIfAbsent(metalName(metal), new HashMap<>());
+        REINFORCED_CAGE_LAMPS.get(metalName(metal)).put(color, reinforcedLampEntry);
+    }
     private static void registerDecoReinforcedWindow(Supplier<WindowBlock> windowBlock,String metalN){
         String regName = "reinforced_" + metalN + "_window_deco";
 
@@ -343,6 +421,7 @@ public class CreateDecoReinforcedBlocks {
         REINFORCED_CATWALKS.values().forEach(e -> items.add(e::get));
         REINFORCED_CATWALK_RAILINGS.values().forEach(e -> items.add(e::get));
         REINFORCED_CATWALK_STAIRS.values().forEach(e -> items.add(e::get));
+        REINFORCED_CAGE_LAMPS.forEach((color, entry) -> entry.values().forEach(e -> items.add(e::get)));
         return items;
     }
 

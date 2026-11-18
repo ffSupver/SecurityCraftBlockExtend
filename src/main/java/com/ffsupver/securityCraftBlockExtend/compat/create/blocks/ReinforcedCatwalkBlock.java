@@ -22,6 +22,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.MinecraftForge;
 
+import static com.ffsupver.securityCraftBlockExtend.util.OwnerUtil.canInteract;
+
 public class ReinforcedCatwalkBlock extends CatwalkBlock implements IReinforcedBlock, EntityBlock {
 
     private final Block vanillaBlock;
@@ -50,14 +52,6 @@ public class ReinforcedCatwalkBlock extends CatwalkBlock implements IReinforcedB
 
         if (stack.hasCustomHoverName() && level.getBlockEntity(pos) instanceof INameSetter nameable)
             nameable.setCustomName(stack.getHoverName());
-    }
-
-    private boolean canInteract(Level level,BlockPos pos,Player player){
-        Owner owner = null;
-        if (level.getBlockEntity(pos) instanceof IOwnable iOwnable){
-            owner = iOwnable.getOwner();
-        }
-        return owner != null && owner.isTreatedTheSameAs(new Owner(player));
     }
 
     @Override

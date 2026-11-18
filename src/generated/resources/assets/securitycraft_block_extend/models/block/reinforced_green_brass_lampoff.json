@@ -1,0 +1,9 @@
+{
+  "parent": "securitycraft_block_extend:block/reinforced_cage_lamp",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "cage": "createdeco:block/palettes/cage_lamp/brass_lamp",
+    "lamp": "createdeco:block/palettes/cage_lamp/light_green_off",
+    "particle": "createdeco:block/palettes/cage_lamp/brass_lamp"
+  }
+}

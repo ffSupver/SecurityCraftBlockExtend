@@ -11,7 +11,6 @@ import com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 import net.geforcemods.securitycraft.api.IReinforcedBlock;
-import net.geforcemods.securitycraft.api.Owner;
 import net.geforcemods.securitycraft.misc.OwnershipEvent;
 import net.geforcemods.securitycraft.util.BlockUtils;
 import net.minecraft.core.BlockPos;
@@ -42,8 +41,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.Tags;
 
-import java.util.concurrent.atomic.AtomicReference;
-
+import static com.ffsupver.securityCraftBlockExtend.util.OwnerUtil.canInteract;
 import static net.geforcemods.securitycraft.blocks.OwnableBlock.getStoredDestroyTime;
 import static net.geforcemods.securitycraft.blocks.OwnableBlock.withReinforcedDestroyTime;
 
@@ -163,12 +161,6 @@ public class ReinforcedMechanicalPistonBlock  extends DirectionalAxisKineticBloc
 
     private boolean canBeWrenched(UseOnContext context){
         return canInteract(context.getLevel(),context.getClickedPos(),context.getPlayer());
-    }
-
-    private boolean canInteract(Level level,BlockPos pos,Player player){
-        AtomicReference<Owner> owner = new AtomicReference<>();
-        withBlockEntityDo(level,pos,be-> owner.set(be.getOwner()));
-        return owner.get().isTreatedTheSameAs(new Owner(player));
     }
 
     @Override
