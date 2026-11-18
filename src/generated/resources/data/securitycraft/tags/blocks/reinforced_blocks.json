@@ -3829,6 +3829,102 @@
     {
       "id": "securitycraft_block_extend:reinforced_zinc_catwalk_stairs",
       "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_yellow_industrial_iron_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_blue_industrial_iron_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_green_industrial_iron_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_red_industrial_iron_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_yellow_iron_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_blue_iron_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_green_iron_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_red_iron_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_yellow_copper_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_blue_copper_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_green_copper_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_red_copper_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_yellow_brass_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_blue_brass_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_green_brass_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_red_brass_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_yellow_andesite_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_blue_andesite_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_green_andesite_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_red_andesite_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_yellow_zinc_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_blue_zinc_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_green_zinc_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_red_zinc_lamp",
+      "required": false
     }
   ]
 }

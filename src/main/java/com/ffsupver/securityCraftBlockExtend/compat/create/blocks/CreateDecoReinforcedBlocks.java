@@ -381,6 +381,11 @@ public class CreateDecoReinforcedBlocks {
         CreateDecoReinforcedBlocks.REINFORCED_CATWALK_STAIRS.values().forEach(
                 entry -> blockLootData.add(new SCBEBlockLootData(entry,SCBEBlockLootData.BlockLootType.CREATEDECO_CATWALK_STAIRS))
         );
+        REINFORCED_CAGE_LAMPS.forEach((m,map)->{
+            map.forEach((c,reg)->{
+                blockLootData.add(SCBEBlockLootData.dropSelf(reg));
+            });
+        });
         return blockLootData;
     }
 
@@ -413,6 +418,11 @@ public class CreateDecoReinforcedBlocks {
                                 .build()
                 )
         );
+        REINFORCED_CAGE_LAMPS.forEach((m,map)->{
+            map.forEach((c,reg)->{
+                blockTagData.add(new SCBEBlockTagData.Builder(reg).reinforced().build());
+            });
+        });
         return blockTagData;
     }
 
