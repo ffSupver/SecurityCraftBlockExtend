@@ -1,0 +1,9 @@
+{
+  "parent": "securitycraft:block/reinforced_cube_all",
+  "textures": {
+    "all": "immersiveengineering:block/stone_decoration/concrete_chiseled",
+    "bottom": "immersiveengineering:block/stone_decoration/concrete_chiseled",
+    "side": "immersiveengineering:block/stone_decoration/concrete_chiseled",
+    "top": "immersiveengineering:block/stone_decoration/concrete_chiseled"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_clinker_brick0"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_clinker_brick1"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_clinker_brick2"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_clinker_brick3"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_clinker_brick4"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_clinker_brick5"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_clinker_brick6"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_clinker_brick7"
+      }
+    ]
+  }
+}

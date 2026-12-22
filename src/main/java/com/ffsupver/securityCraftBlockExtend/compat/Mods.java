@@ -4,6 +4,7 @@ package com.ffsupver.securityCraftBlockExtend.compat;
 import com.ffsupver.securityCraftBlockExtend.SecurityCraftBlockExtend;
 import com.ffsupver.securityCraftBlockExtend.compat.create.CreateCompat;
 import com.ffsupver.securityCraftBlockExtend.compat.create.CreateDecoCompat;
+import com.ffsupver.securityCraftBlockExtend.compat.immersiveEngineering.ImmersiveEngineeringCompat;
 import com.ffsupver.securityCraftBlockExtend.compat.quark.QuarkCompat;
 import com.ffsupver.securityCraftBlockExtend.compat.simplyLight.SimplyLightCompat;
 import com.ffsupver.securityCraftBlockExtend.dataGen.SCBEBlockLootData;
@@ -34,6 +35,7 @@ public class Mods {
             addMod(ModIds.SIMPLYLIGHT, SimplyLightCompat.class);
             addMod(ModIds.TACZ, TacZCompat.class);
             addMod(ModIds.QUARK, QuarkCompat.class);
+            addMod(ModIds.IMMERSIVE_ENGINEERING, ImmersiveEngineeringCompat.class);
 
             MOD_SUPPLIERS.forEach(Mods::intiMod);
             SecurityCraftBlockExtend.LOGGER.info("[Mod Compat]Loaded {} mods!", MODS.size());
@@ -123,7 +125,8 @@ public class Mods {
         SIMPLYLIGHT("simplylight"),
         TACZ("tacz"),
         CREATE_DECO("createdeco"),
-        QUARK("quark");
+        QUARK("quark"),
+        IMMERSIVE_ENGINEERING("immersiveengineering");
         public final String ModId;
 
         ModIds(String modId) {

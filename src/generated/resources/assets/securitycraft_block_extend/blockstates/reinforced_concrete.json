@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete0"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete1"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete2"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete3"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete4"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete5"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete6"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete7"
+      }
+    ]
+  }
+}

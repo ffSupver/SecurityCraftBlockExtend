@@ -1027,5 +1027,34 @@
   "block.securitycraft_block_extend.reinforced_cherry_post": "Reinforced Cherry Post",
   "block.securitycraft_block_extend.reinforced_cherry_bookshelf": "Reinforced Cherry Bookshelf",
   "block.securitycraft_block_extend.reinforced_light_gray_shingles_stairs": "Reinforced Light Gray Terracotta Shingle Stairs",
-  "block.securitycraft_block_extend.reinforced_green_corundum_pane_quark": "Reinforced Green Corundum Sheet"
+  "block.securitycraft_block_extend.reinforced_green_corundum_pane_quark": "Reinforced Green Corundum Sheet",
+
+
+
+
+  "block.securitycraft_block_extend.reinforced_cokebrick": "Reinforced Coke Brick",
+  "block.securitycraft_block_extend.reinforced_blastbrick": "Reinforced Blast Brick",
+  "block.securitycraft_block_extend.reinforced_blastbrick_reinforced": "Reinforced Reinforced Blast Brick",
+  "block.securitycraft_block_extend.reinforced_slag_brick": "Reinforced Slag Bricks",
+  "block.securitycraft_block_extend.reinforced_clinker_brick": "Reinforced Clinker Bricks",
+  "block.securitycraft_block_extend.reinforced_clinker_brick_still": "Reinforced Clinker Brick Still",
+  "block.securitycraft_block_extend.reinforced_slag_gravel": "Reinforced Slag Gravel",
+  "block.securitycraft_block_extend.reinforced_grit_sand": "Reinforced Grit Sand",
+  "block.securitycraft_block_extend.reinforced_hempcrete": "Reinforced Hempcrete",
+  "block.securitycraft_block_extend.reinforced_hempcrete_brick": "Reinforced Hempcrete Brick",
+  "block.securitycraft_block_extend.reinforced_hempcrete_brick_cracked": "Reinforced Cracked Hempcrete Brick",
+  "block.securitycraft_block_extend.reinforced_hempcrete_chiseled": "Reinforced Chiseled Hempcrete",
+  "block.securitycraft_block_extend.reinforced_hempcrete_pillar": "Reinforced Hempcrete Pillar",
+  "block.securitycraft_block_extend.reinforced_concrete": "Reinforced Concrete",
+  "block.securitycraft_block_extend.reinforced_concrete_brick": "Reinforced Concrete Brick",
+  "block.securitycraft_block_extend.reinforced_concrete_brick_cracked": "Reinforced Cracked Concrete Brick",
+  "block.securitycraft_block_extend.reinforced_concrete_chiseled": "Reinforced Chiseled Concrete",
+  "block.securitycraft_block_extend.reinforced_concrete_pillar": "Reinforced Concrete Pillar",
+  "block.securitycraft_block_extend.reinforced_concrete_tile": "Reinforced Concrete Tile",
+  "block.securitycraft_block_extend.reinforced_concrete_leaded": "Reinforced Leaded Concrete",
+  "block.securitycraft_block_extend.reinforced_insulating_glass": "Reinforced Insulating Glass",
+  "block.securitycraft_block_extend.reinforced_slag_glass": "Reinforced Slag Glass",
+  "block.securitycraft_block_extend.reinforced_alloybrick": "Reinforced Kiln Brick",
+  "block.securitycraft_block_extend.reinforced_duroplast": "Reinforced Duroplast Block"
+
 }

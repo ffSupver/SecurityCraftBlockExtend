@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete_brick0"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete_brick1"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete_brick2"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete_brick3"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete_brick4"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete_brick5"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete_brick6"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_concrete_brick7"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_grit_sand0"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_grit_sand1"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_grit_sand2"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_grit_sand3"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_grit_sand4"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_grit_sand5"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_grit_sand6"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_grit_sand7"
+      }
+    ]
+  }
+}

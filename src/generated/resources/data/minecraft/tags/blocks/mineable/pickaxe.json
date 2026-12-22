@@ -137,6 +137,94 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_cokebrick",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_blastbrick",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_blastbrick_reinforced",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_slag_brick",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_clinker_brick",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_clinker_brick_sill",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_hempcrete",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_hempcrete_brick",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_hempcrete_brick_cracked",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_hempcrete_chiseled",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_hempcrete_pillar",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_concrete",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_concrete_brick",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_concrete_brick_cracked",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_concrete_chiseled",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_concrete_pillar",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_concrete_tile",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_concrete_leaded",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_insulating_glass",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_slag_glass",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_alloybrick",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_duroplast",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_copper_shingles",
       "required": false
     },

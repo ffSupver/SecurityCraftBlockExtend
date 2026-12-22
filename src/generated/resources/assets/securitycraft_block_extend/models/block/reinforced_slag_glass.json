@@ -1,0 +1,10 @@
+{
+  "parent": "securitycraft:block/reinforced_cube_all",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "all": "immersiveengineering:block/stone_decoration/slag_glass",
+    "bottom": "immersiveengineering:block/stone_decoration/slag_glass",
+    "side": "immersiveengineering:block/stone_decoration/slag_glass",
+    "top": "immersiveengineering:block/stone_decoration/slag_glass"
+  }
+}

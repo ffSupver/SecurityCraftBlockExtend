@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_hempcrete0"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_hempcrete1"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_hempcrete2"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_hempcrete3"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_hempcrete4"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_hempcrete5"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_hempcrete6"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_hempcrete7"
+      }
+    ]
+  }
+}

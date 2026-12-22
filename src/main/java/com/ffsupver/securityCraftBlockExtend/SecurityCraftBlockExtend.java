@@ -41,7 +41,7 @@ public class SecurityCraftBlockExtend
     public SecurityCraftBlockExtend(FMLJavaModLoadingContext context)
     {
         IEventBus modEventBus = context.getModEventBus();
-
+        LOGGER.debug("SecurityCraftBlockExtend init");
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(SecurityCraftBlockExtend::gatherData);

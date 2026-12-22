@@ -90,7 +90,7 @@ public class SCBEBlocks {
         return reg;
     }
 
-    private static <B extends Block> RegistryObject<B> registerReinforcedBlock(
+    public static <B extends Block> RegistryObject<B> registerReinforcedBlock(
             String name,
             Function<BlockBehaviour.Properties, ? extends B> constructor,
             Supplier<BlockBehaviour.Properties> properties,

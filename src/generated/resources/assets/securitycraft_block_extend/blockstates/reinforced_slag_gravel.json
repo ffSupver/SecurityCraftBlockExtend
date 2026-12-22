@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slag_gravel0"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slag_gravel1"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slag_gravel2"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slag_gravel3"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slag_gravel4"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slag_gravel5"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slag_gravel6"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slag_gravel7"
+      }
+    ]
+  }
+}
