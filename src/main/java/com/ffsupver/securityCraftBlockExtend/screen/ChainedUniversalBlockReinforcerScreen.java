@@ -41,7 +41,17 @@ public class ChainedUniversalBlockReinforcerScreen extends AbstractContainerScre
 
         for (int i = 0; i < 6; i++) {
             final int index = i;
-            EditBox box = new EditBox(this.font, leftPos + 132, topPos + 18 + i * 11, 28, 9, Component.literal("0"));
+            EditBox box = new EditBox(this.font, leftPos + 132, topPos + 18 + i * 11, 28, 9, Component.literal("0")){
+                @Override
+                public boolean mouseScrolled(double pMouseX, double pMouseY, double pDelta) {
+                    if (pDelta > 0){
+                        setValue(String.valueOf(Integer.parseInt(getValue()) + 1));
+                    } else if (pDelta < 0){
+                        setValue(String.valueOf(Integer.parseInt(getValue()) - 1));
+                    }
+                    return true;
+                }
+            };
             box.setCanLoseFocus(true);
             box.setBordered(false);
             box.setMaxLength(4);
@@ -192,6 +202,16 @@ public class ChainedUniversalBlockReinforcerScreen extends AbstractContainerScre
         }else {
             renderTooltip(guiGraphics, pMouseX, pMouseY);
         }
+    }
+
+    @Override
+    public boolean mouseScrolled(double pMouseX, double pMouseY, double pDelta) {
+        for (EditBox input : inputs){
+            if (input.isMouseOver(pMouseX, pMouseY)){
+                return input.mouseScrolled(pMouseX, pMouseY, pDelta);
+            }
+        }
+        return super.mouseScrolled(pMouseX, pMouseY, pDelta);
     }
 
     @Override
