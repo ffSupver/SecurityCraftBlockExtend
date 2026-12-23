@@ -19,6 +19,8 @@
   "item.securitycraft_block_extend.chained_universal_block_reinforcer_lv2": "连锁通用方块强化器 (二级)",
   "item.securitycraft_block_extend.chained_universal_block_reinforcer_lv3": "连锁通用方块强化器 (三级)",
   "tooltip.securitycraft_block_extend.chained_universal_block_reinforcer.description": "按住shift并破坏方块以连锁转换它们为强化或原版方块。这将转换所有与点击方块连接的相同类型的方块。按住shift右键打开连锁设置界面。",
+  "item.securitycraft_block_extend.explosion":"爆炸",
+  "tooltip.securitycraft_block_extend.explosion":"仅限创造模式,对空中\"右键/Shift右键\"可以增加/减少爆炸范围,目前范围:%s",
 
   "block.securitycraft_block_extend.reinforced_reinforced_deepslate": "强化强化深板岩",
   "block.securitycraft_block_extend.reinforced_wet_sponge": "强化湿海绵",

@@ -97,7 +97,6 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
     private static void registerMetalBlocks(){
         for (EnumMetals metal : EnumMetals.values()) {
             String name = metal.tagName();
-//            System.out.println("MTRegistering " + name + " blocks " + IEBlocks.Metals.ORES.get(metal)+" L "+IEBlocks.Metals.STORAGE);
             if (metal.shouldAddOre()){
                 METAL_ORES.put(metal, registerFullSimpleBlock("reinforced_ore_" +name, IEBlocks.Metals.ORES.get(metal)));
                 METAL_DEEPSLATE_ORES.put(metal, registerFullSimpleBlock("reinforced_deepslate_ore_" +name, IEBlocks.Metals.DEEPSLATE_ORES.get(metal)));

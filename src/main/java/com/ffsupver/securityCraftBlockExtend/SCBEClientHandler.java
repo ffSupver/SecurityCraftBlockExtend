@@ -1,6 +1,7 @@
 package com.ffsupver.securityCraftBlockExtend;
 
 import com.ffsupver.securityCraftBlockExtend.item.ChainedUniversalBlockReinforcer.ChainedUniversalBlockReinforcerItemRenderer;
+import com.ffsupver.securityCraftBlockExtend.item.Explosion.ExplosionRenderer;
 import com.ffsupver.securityCraftBlockExtend.registeries.SCBEBlocks;
 import com.ffsupver.securityCraftBlockExtend.registeries.SCBEScreens;
 import com.ffsupver.securityCraftBlockExtend.screen.ChainedUniversalBlockReinforcerScreen;
@@ -89,6 +90,7 @@ public class SCBEClientHandler {
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event){
         MinecraftForge.EVENT_BUS.register(ChainedUniversalBlockReinforcerItemRenderer.class);
+        MinecraftForge.EVENT_BUS.register(ExplosionRenderer.class);
         event.enqueueWork(()->{
             MenuScreens.register(SCBEScreens.CHAINED_UNIVERSAL_BLOCK_REINFORCER.get(), ChainedUniversalBlockReinforcerScreen::new);
         });

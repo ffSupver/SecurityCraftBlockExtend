@@ -25,9 +25,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.Nullable;
@@ -35,6 +32,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import static com.ffsupver.securityCraftBlockExtend.util.BlockUtil.getTargetBlockPos;
 
 public class ChainedUniversalBlockReinforcerItem extends UniversalBlockReinforcerItem {
 
@@ -201,25 +200,6 @@ public class ChainedUniversalBlockReinforcerItem extends UniversalBlockReinforce
         pTooltipComponents.add(Component.translatable("tooltip.securitycraft_block_extend.chained_universal_block_reinforcer.description").setStyle(Utils.GRAY_STYLE));
     }
 
-
-    /**
-     * 获取玩家视线命中的方块位置；若手持物品不符、未命中或距离超限，则返回 null。
-     */
-    @Nullable
-    public static BlockPos getTargetBlockPos(Player player, float partialTick,double reachDistance) {
-        HitResult hitResult = player.pick(reachDistance, partialTick, false);
-        if (hitResult.getType() != HitResult.Type.BLOCK) {
-            return null;
-        }
-
-        BlockHitResult blockHit = (BlockHitResult) hitResult;
-        Vec3 hitVec = blockHit.getLocation();
-        if (player.getEyePosition().distanceToSqr(hitVec) > reachDistance * reachDistance) {
-            return null;
-        }
-
-        return blockHit.getBlockPos();
-    }
 
     public static boolean isFillingMode(ItemStack itemStack){
         CompoundTag nbt = itemStack.getOrCreateTag();

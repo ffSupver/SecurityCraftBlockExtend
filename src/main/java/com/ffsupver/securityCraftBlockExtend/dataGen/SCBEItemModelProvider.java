@@ -24,6 +24,7 @@ public class SCBEItemModelProvider extends ItemModelProvider {
         handheld(SCBEItems.CHAINED_UNIVERSAL_BLOCK_REINFORCER_LV1.get());
         handheld(SCBEItems.CHAINED_UNIVERSAL_BLOCK_REINFORCER_LV2.get());
         handheld(SCBEItems.CHAINED_UNIVERSAL_BLOCK_REINFORCER_LV3.get());
+        basicItem(SCBEItems.EXPLOSION.get());
     }
 
     private void handheld(Item item) {

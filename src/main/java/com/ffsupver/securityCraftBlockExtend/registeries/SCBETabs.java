@@ -29,6 +29,7 @@ public class SCBETabs {
                 output.accept(CHAINED_UNIVERSAL_BLOCK_REINFORCER_LV1.get());
                 output.accept(CHAINED_UNIVERSAL_BLOCK_REINFORCER_LV2.get());
                 output.accept(CHAINED_UNIVERSAL_BLOCK_REINFORCER_LV3.get());
+                output.accept(EXPLOSION.get());
 
                 Mods.collectCreativeTabItems().forEach(itemLikeSupplier -> output.accept(itemLikeSupplier.get()));
             }).build());

@@ -2,6 +2,10 @@ package com.ffsupver.securityCraftBlockExtend.util;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.*;
 import java.util.function.BiConsumer;
@@ -100,5 +104,25 @@ public class BlockUtil {
                 queue.add(neighbor);
             });
         }
+    }
+
+
+    /**
+     * 获取玩家视线命中的方块位置；若手持物品不符、未命中或距离超限，则返回 null。
+     */
+
+    public static BlockPos getTargetBlockPos(Player player, float partialTick, double reachDistance) {
+        HitResult hitResult = player.pick(reachDistance, partialTick, false);
+        if (hitResult.getType() != HitResult.Type.BLOCK) {
+            return null;
+        }
+
+        BlockHitResult blockHit = (BlockHitResult) hitResult;
+        Vec3 hitVec = blockHit.getLocation();
+        if (player.getEyePosition().distanceToSqr(hitVec) > reachDistance * reachDistance) {
+            return null;
+        }
+
+        return blockHit.getBlockPos();
     }
 }

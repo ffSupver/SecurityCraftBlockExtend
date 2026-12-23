@@ -3,11 +3,7 @@ package com.ffsupver.securityCraftBlockExtend.item.ChainedUniversalBlockReinforc
 import com.ffsupver.securityCraftBlockExtend.Config;
 import com.ffsupver.securityCraftBlockExtend.screen.ChainedPositionData;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
@@ -20,7 +16,8 @@ import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import static com.ffsupver.securityCraftBlockExtend.item.ChainedUniversalBlockReinforcer.ChainedUniversalBlockReinforcerItem.getFillBoxStart;
-import static com.ffsupver.securityCraftBlockExtend.item.ChainedUniversalBlockReinforcer.ChainedUniversalBlockReinforcerItem.getTargetBlockPos;
+import static com.ffsupver.securityCraftBlockExtend.util.BlockUtil.getTargetBlockPos;
+import static com.ffsupver.securityCraftBlockExtend.util.RenderUtil.renderAABB;
 
 @OnlyIn(Dist.CLIENT)
 public class ChainedUniversalBlockReinforcerItemRenderer {
@@ -106,14 +103,5 @@ public class ChainedUniversalBlockReinforcerItemRenderer {
                 .bounds()
                 .inflate(0.002);
         renderAABB(poseStack, mc, aabb2, 1.0F, 1.0F, 1.0F, 1.0F);
-    }
-
-    private static void renderAABB(PoseStack poseStack, Minecraft mc, AABB aabb2,float red,float green,float blue,float alpha){
-        MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
-        VertexConsumer lineConsumer = bufferSource.getBuffer(RenderType.lines());
-
-        LevelRenderer.renderLineBox(poseStack, lineConsumer, aabb2, red, green, blue, alpha);
-
-        bufferSource.endBatch(RenderType.lines());
     }
 }

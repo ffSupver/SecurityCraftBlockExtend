@@ -1,6 +1,7 @@
 package com.ffsupver.securityCraftBlockExtend.registeries;
 
 import com.ffsupver.securityCraftBlockExtend.item.ChainedUniversalBlockReinforcer.ChainedUniversalBlockReinforcerItem;
+import com.ffsupver.securityCraftBlockExtend.item.Explosion.Explosion;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -26,6 +27,7 @@ public class SCBEItems {
             "chained_universal_block_reinforcer_lv3",
             () -> new ChainedUniversalBlockReinforcerItem(new Item.Properties().stacksTo(1))
     );
+    public static final RegistryObject<Explosion> EXPLOSION = registerItem("explosion", () -> new Explosion(new Item.Properties().stacksTo(1)));
 
     public static <T extends Item> RegistryObject<T> registerItem(String id, Supplier<T> item){
         return ITEMS.register(id, item);
