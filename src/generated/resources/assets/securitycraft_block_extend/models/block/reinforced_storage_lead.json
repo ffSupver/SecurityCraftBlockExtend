@@ -1,0 +1,9 @@
+{
+  "parent": "securitycraft:block/reinforced_cube_all",
+  "textures": {
+    "all": "immersiveengineering:block/metal/storage_lead",
+    "bottom": "immersiveengineering:block/metal/storage_lead",
+    "side": "immersiveengineering:block/metal/storage_lead",
+    "top": "immersiveengineering:block/metal/storage_lead"
+  }
+}

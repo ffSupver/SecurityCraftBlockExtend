@@ -1,0 +1,9 @@
+{
+  "parent": "securitycraft:block/reinforced_cube_all",
+  "textures": {
+    "all": "immersiveengineering:block/metal/deepslate_ore_lead",
+    "bottom": "immersiveengineering:block/metal/deepslate_ore_lead",
+    "side": "immersiveengineering:block/metal/deepslate_ore_lead",
+    "top": "immersiveengineering:block/metal/deepslate_ore_lead"
+  }
+}

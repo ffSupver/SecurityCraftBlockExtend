@@ -225,6 +225,142 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_sheetmetal_copper",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_ore_aluminum",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_deepslate_ore_aluminum",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_raw_block_aluminum",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_storage_aluminum",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_sheetmetal_aluminum",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_ore_lead",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_deepslate_ore_lead",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_raw_block_lead",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_storage_lead",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_sheetmetal_lead",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_ore_silver",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_deepslate_ore_silver",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_raw_block_silver",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_storage_silver",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_sheetmetal_silver",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_ore_nickel",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_deepslate_ore_nickel",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_raw_block_nickel",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_storage_nickel",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_sheetmetal_nickel",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_ore_uranium",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_deepslate_ore_uranium",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_raw_block_uranium",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_storage_uranium",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_sheetmetal_uranium",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_storage_constantan",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_sheetmetal_constantan",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_storage_electrum",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_sheetmetal_electrum",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_storage_steel",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_sheetmetal_steel",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_sheetmetal_iron",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_sheetmetal_gold",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_copper_shingles",
       "required": false
     },

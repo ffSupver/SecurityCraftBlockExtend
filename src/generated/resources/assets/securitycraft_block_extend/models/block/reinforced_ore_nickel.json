@@ -1,0 +1,9 @@
+{
+  "parent": "securitycraft:block/reinforced_cube_all",
+  "textures": {
+    "all": "immersiveengineering:block/metal/ore_nickel",
+    "bottom": "immersiveengineering:block/metal/ore_nickel",
+    "side": "immersiveengineering:block/metal/ore_nickel",
+    "top": "immersiveengineering:block/metal/ore_nickel"
+  }
+}
