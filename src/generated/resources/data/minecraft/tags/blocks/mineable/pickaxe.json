@@ -361,6 +361,38 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_stairs_hempcrete_brick",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_stairs_clinker_brick",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_stairs_hempcrete",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_stairs_concrete",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_stairs_slag_brick",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_stairs_concrete_brick",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_stairs_concrete_tile",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_stairs_concrete_leaded",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_copper_shingles",
       "required": false
     },

@@ -1,0 +1,9 @@
+{
+  "parent": "securitycraft:block/reinforced_cube_all",
+  "textures": {
+    "all": "immersiveengineering:block/wooden_decoration/treated_wood_horizontal",
+    "bottom": "immersiveengineering:block/wooden_decoration/treated_wood_horizontal",
+    "side": "immersiveengineering:block/wooden_decoration/treated_wood_horizontal",
+    "top": "immersiveengineering:block/wooden_decoration/treated_wood_horizontal"
+  }
+}

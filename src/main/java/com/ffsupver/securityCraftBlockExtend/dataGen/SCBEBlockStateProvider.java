@@ -65,13 +65,16 @@ public class SCBEBlockStateProvider extends BlockStateProvider {
 
         // 兼容模块方块：统一由 Mods 收集，未加载模块不会返回数据
         Map<Block, List<SCBEBlockModelData>> simpleGroups = new LinkedHashMap<>();
+        Map<Block, List<SCBEBlockModelData>> stairsGroups = new LinkedHashMap<>();
 
         for (SCBEBlockModelData data : Mods.collectBlockModelData()) {
             switch (data.type()) {
                 case SIMPLE -> simpleGroups
                         .computeIfAbsent(data.block().get(), k -> new ArrayList<>())
                         .add(data);
-                case STAIRS -> reinforcedStairs(data.name(), data.block().get(), data.textures());
+                case STAIRS -> stairsGroups
+                        .computeIfAbsent(data.block().get(), k -> new ArrayList<>())
+                        .add(data);
                 case SLAB -> reinforcedSlab(data.name(), data.block().get(), data.textures());
                 case WALL -> reinforcedWall(data.name(), (WallBlock) data.block().get(), data.textures());
                 case PILLAR -> reinforcedPillar(data.name(), data.block(), data.parentModel(), data.textures());
@@ -89,6 +92,7 @@ public class SCBEBlockStateProvider extends BlockStateProvider {
         }
 
         simpleGroups.forEach(this::simpleGroup);
+        stairsGroups.forEach(this::reinforcedStairsGroup);
     }
 
     private void simpleGroup(Block block, List<SCBEBlockModelData> dataList) {
@@ -216,20 +220,35 @@ public class SCBEBlockStateProvider extends BlockStateProvider {
     // --- 专用生成方法 ---
 
     // ============ 楼梯：手动构建变体 ============
+    private void reinforcedStairsGroup(Block block, List<SCBEBlockModelData> dataList) {
+        if (dataList.isEmpty()) return;
 
-    private void reinforcedStairs(String name, Block block, Map<String, ResourceLocation> textures) {
-        Map<String, ResourceLocation> tex = resolveTextureSet(textures);
-        ResourceLocation side   = tex.get("side");
-        ResourceLocation bottom = tex.getOrDefault("bottom", side);
-        ResourceLocation top    = tex.getOrDefault("top",    side);
+        List<ModelFile> straightModels = new ArrayList<>();
+        List<ModelFile> innerModels    = new ArrayList<>();
+        List<ModelFile> outerModels    = new ArrayList<>();
 
-        ModelFile stairs      = models().withExistingParent(name, securitycraftLoc("block/reinforced_stairs"))
-                .texture("bottom", bottom).texture("top", top).texture("side", side);
-        ModelFile stairsInner = models().withExistingParent(name + "_inner", securitycraftLoc("block/reinforced_inner_stairs"))
-                .texture("bottom", bottom).texture("top", top).texture("side", side);
-        ModelFile stairsOuter = models().withExistingParent(name + "_outer", securitycraftLoc("block/reinforced_outer_stairs"))
-                .texture("bottom", bottom).texture("top", top).texture("side", side);
+        for (SCBEBlockModelData data : dataList) {
+            Map<String, ResourceLocation> tex = resolveTextureSet(data.textures());
 
+            ResourceLocation side = firstNonNull(
+                    tex.get("side"), tex.get("all"), tex.get("texture"), firstValue(tex));
+            ResourceLocation bottom = tex.getOrDefault("bottom", side);
+            ResourceLocation top    = tex.getOrDefault("top",    side);
+
+            String modelName = data.name();
+
+            straightModels.add(models()
+                    .withExistingParent(modelName, securitycraftLoc("block/reinforced_stairs"))
+                    .texture("bottom", bottom).texture("top", top).texture("side", side));
+            innerModels.add(models()
+                    .withExistingParent(modelName + "_inner", securitycraftLoc("block/reinforced_inner_stairs"))
+                    .texture("bottom", bottom).texture("top", top).texture("side", side));
+            outerModels.add(models()
+                    .withExistingParent(modelName + "_outer", securitycraftLoc("block/reinforced_outer_stairs"))
+                    .texture("bottom", bottom).texture("top", top).texture("side", side));
+        }
+
+        // forAllStatesExcept 返回 ConfiguredModel[]，可一次给一个状态挂多个模型
         getVariantBuilder(block).forAllStatesExcept(state -> {
             Direction facing = state.getValue(ReinforcedStairsBlock.FACING);
             Half half = state.getValue(ReinforcedStairsBlock.HALF);
@@ -244,20 +263,35 @@ public class SCBEBlockStateProvider extends BlockStateProvider {
             }
             yRot %= 360;
             boolean uvlock = yRot != 0 || half == Half.TOP;
+            int xRot = (half == Half.BOTTOM) ? 0 : 180;
 
-            ModelFile model = shape == StairsShape.STRAIGHT ? stairs
-                    : (shape == StairsShape.INNER_LEFT || shape == StairsShape.INNER_RIGHT) ? stairsInner
-                    : stairsOuter;
+            List<ModelFile> models;
+            if (shape == StairsShape.STRAIGHT) {
+                models = straightModels;
+            } else if (shape == StairsShape.INNER_LEFT || shape == StairsShape.INNER_RIGHT) {
+                models = innerModels;
+            } else {
+                models = outerModels;
+            }
 
-            return ConfiguredModel.builder()
-                    .modelFile(model)
-                    .rotationX(half == Half.BOTTOM ? 0 : 180)
-                    .rotationY(yRot)
-                    .uvLock(uvlock)
-                    .build();
+            // ★ 为每个变体都生成一个 ConfiguredModel，组成数组
+            ConfiguredModel[] result = new ConfiguredModel[models.size()];
+            for (int i = 0; i < models.size(); i++) {
+                result[i] = new ConfiguredModel(models.get(i), xRot, yRot, uvlock);
+            }
+            return result;
         }, ReinforcedStairsBlock.WATERLOGGED);
 
-        itemModels().withExistingParent(name, modLoc("block/" + name));
+        // ---- 物品模型 ----
+        SCBEBlockModelData first = dataList.get(0);
+        String itemModelName = ForgeRegistries.BLOCKS.getKey(block).getPath();
+        if (first.itemModel() != null) {
+            ItemModelBuilder itemBuilder = itemModels().getBuilder(itemModelName)
+                    .parent(new UncheckedModelFile(first.itemModel().parentModel()));
+            first.itemModel().textures().forEach(itemBuilder::texture);
+        } else {
+            itemModels().withExistingParent(itemModelName, modLoc("block/" + first.name()));
+        }
     }
 
     // ============ 台阶：手动构建变体 ============

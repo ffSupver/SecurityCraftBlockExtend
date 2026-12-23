@@ -1091,5 +1091,19 @@
   "block.securitycraft_block_extend.reinforced_sheetmetal_electrum":"Reinforced Electrum Sheetmetal",
   "block.securitycraft_block_extend.reinforced_sheetmetal_steel":"Reinforced Steel Sheetmetal",
   "block.securitycraft_block_extend.reinforced_sheetmetal_iron":"Reinforced Iron Sheetmetal",
-  "block.securitycraft_block_extend.reinforced_sheetmetal_gold":"Reinforced Gold Sheetmetal"
+  "block.securitycraft_block_extend.reinforced_sheetmetal_gold":"Reinforced Gold Sheetmetal",
+  "block.securitycraft_block_extend.reinforced_treated_wood_horizontal":"Reinforced Treated Wood Planks",
+  "block.securitycraft_block_extend.reinforced_treated_wood_vertical":"Reinforced Treated Wood Planks",
+  "block.securitycraft_block_extend.reinforced_treated_wood_packaged":"Reinforced Treated Wood Planks",
+  "block.securitycraft_block_extend.reinforced_stairs_slag_brick": "Reinforced Slag Brick Stairs",
+  "block.securitycraft_block_extend.reinforced_stairs_clinker_brick": "Reinforced Clinker Brick Stairs",
+  "block.securitycraft_block_extend.reinforced_stairs_hempcrete": "Reinforced Hempcrete Stairs",
+  "block.securitycraft_block_extend.reinforced_stairs_hempcrete_brick": "Reinforced Hempcrete Brick Stairs",
+  "block.securitycraft_block_extend.reinforced_stairs_concrete": "Reinforced Concrete Stairs",
+  "block.securitycraft_block_extend.reinforced_stairs_concrete_brick": "Reinforced Concrete Brick Stairs",
+  "block.securitycraft_block_extend.reinforced_stairs_concrete_tile": "Reinforced Concrete Tile Stairs",
+  "block.securitycraft_block_extend.reinforced_stairs_concrete_leaded": "Reinforced Leaded Concrete",
+  "block.securitycraft_block_extend.reinforced_stairs_treated_wood_horizontal":"Reinforced Treated Wood Planks Stairs",
+  "block.securitycraft_block_extend.reinforced_stairs_treated_wood_vertical":"Reinforced Treated Wood Planks Stairs",
+  "block.securitycraft_block_extend.reinforced_stairs_treated_wood_packaged":"Reinforced Treated Wood Planks Stairs"
 }

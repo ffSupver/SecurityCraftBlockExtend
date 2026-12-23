@@ -1,6 +1,30 @@
 {
   "values": [
     {
+      "id": "securitycraft_block_extend:reinforced_treated_wood_horizontal",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_treated_wood_vertical",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_treated_wood_packaged",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_stairs_treated_wood_vertical",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_stairs_treated_wood_packaged",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_stairs_treated_wood_horizontal",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_oak_post",
       "required": false
     },
