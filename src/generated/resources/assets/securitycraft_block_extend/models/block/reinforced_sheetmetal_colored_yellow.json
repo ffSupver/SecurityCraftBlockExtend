@@ -1,0 +1,9 @@
+{
+  "parent": "securitycraft:block/reinforced_cube_all",
+  "textures": {
+    "all": "immersiveengineering:block/metal/sheetmetal_yellow",
+    "bottom": "immersiveengineering:block/metal/sheetmetal_yellow",
+    "side": "immersiveengineering:block/metal/sheetmetal_yellow",
+    "top": "immersiveengineering:block/metal/sheetmetal_yellow"
+  }
+}

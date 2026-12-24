@@ -1,0 +1,82 @@
+{
+  "variants": {
+    "type=bottom": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete0"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete1"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete2"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete3"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete4"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete5"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete6"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete7"
+      }
+    ],
+    "type=double": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete0_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete1_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete2_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete3_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete4_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete5_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete6_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete7_double"
+      }
+    ],
+    "type=top": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete0_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete1_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete2_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete3_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete4_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete5_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete6_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_hempcrete7_top"
+      }
+    ]
+  }
+}

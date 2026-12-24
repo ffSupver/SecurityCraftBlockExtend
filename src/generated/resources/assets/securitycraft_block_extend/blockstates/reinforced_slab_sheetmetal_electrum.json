@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "securitycraft_block_extend:block/reinforced_slab_sheetmetal_electrum"
+    },
+    "type=double": {
+      "model": "securitycraft_block_extend:block/reinforced_slab_sheetmetal_electrum_double"
+    },
+    "type=top": {
+      "model": "securitycraft_block_extend:block/reinforced_slab_sheetmetal_electrum_top"
+    }
+  }
+}

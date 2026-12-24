@@ -66,6 +66,7 @@ public class SCBEBlockStateProvider extends BlockStateProvider {
         // 兼容模块方块：统一由 Mods 收集，未加载模块不会返回数据
         Map<Block, List<SCBEBlockModelData>> simpleGroups = new LinkedHashMap<>();
         Map<Block, List<SCBEBlockModelData>> stairsGroups = new LinkedHashMap<>();
+        Map<Block, List<SCBEBlockModelData>> slabGroups   = new LinkedHashMap<>();
 
         for (SCBEBlockModelData data : Mods.collectBlockModelData()) {
             switch (data.type()) {
@@ -75,7 +76,9 @@ public class SCBEBlockStateProvider extends BlockStateProvider {
                 case STAIRS -> stairsGroups
                         .computeIfAbsent(data.block().get(), k -> new ArrayList<>())
                         .add(data);
-                case SLAB -> reinforcedSlab(data.name(), data.block().get(), data.textures());
+                case SLAB -> slabGroups
+                        .computeIfAbsent(data.block().get(), k -> new ArrayList<>())
+                        .add(data);
                 case WALL -> reinforcedWall(data.name(), (WallBlock) data.block().get(), data.textures());
                 case PILLAR -> reinforcedPillar(data.name(), data.block(), data.parentModel(), data.textures());
                 case CREATE_CONNECTED_PANE -> reinforcedPane(data.name(), (ReinforcedPaneBlock) data.block().get(), data.renderType(), data.textures());
@@ -93,6 +96,7 @@ public class SCBEBlockStateProvider extends BlockStateProvider {
 
         simpleGroups.forEach(this::simpleGroup);
         stairsGroups.forEach(this::reinforcedStairsGroup);
+        slabGroups.forEach(this::reinforcedSlabGroup);
     }
 
     private void simpleGroup(Block block, List<SCBEBlockModelData> dataList) {
@@ -296,28 +300,63 @@ public class SCBEBlockStateProvider extends BlockStateProvider {
 
     // ============ 台阶：手动构建变体 ============
 
-    private void reinforcedSlab(String name, Block block, Map<String, ResourceLocation> textures) {
-        Map<String, ResourceLocation> tex = resolveTextureSet(textures);
-        ResourceLocation side   = firstNonNull(tex.get("side"), tex.get("all"), tex.get("texture"));
-        ResourceLocation bottom = tex.getOrDefault("bottom", side);
-        ResourceLocation top    = tex.getOrDefault("top",    side);
+    private void reinforcedSlabGroup(Block block, List<SCBEBlockModelData> dataList) {
+        if (dataList.isEmpty()) return;
 
-        ModelFile slabBottom = models().withExistingParent(name, securitycraftLoc("block/reinforced_slab"))
-                .texture("bottom", bottom).texture("top", top).texture("side", side);
-        ModelFile slabTop = models().withExistingParent(name + "_top", securitycraftLoc("block/reinforced_slab_top"))
-                .texture("bottom", bottom).texture("top", top).texture("side", side);
-        ModelFile slabDouble = models().withExistingParent(name + "_double", securitycraftLoc("block/reinforced_cube_all"))
-                .texture("all", side);
+        List<ModelFile> bottomModels = new ArrayList<>();
+        List<ModelFile> topModels    = new ArrayList<>();
+        List<ModelFile> doubleModels = new ArrayList<>();
 
+        for (SCBEBlockModelData data : dataList) {
+            Map<String, ResourceLocation> tex = resolveTextureSet(data.textures());
+            ResourceLocation side = firstNonNull(
+                    tex.get("side"), tex.get("all"), tex.get("texture"), firstValue(tex));
+            ResourceLocation bottom = tex.getOrDefault("bottom", side);
+            ResourceLocation top    = tex.getOrDefault("top",    side);
+
+            String modelName = data.name();
+            String renderType = data.renderType();
+
+            ModelBuilder<BlockModelBuilder> bottomM = models()
+                    .withExistingParent(modelName, securitycraftLoc("block/reinforced_slab"))
+                    .texture("bottom", bottom).texture("top", top).texture("side", side);
+            ModelBuilder<BlockModelBuilder> topM = models()
+                    .withExistingParent(modelName + "_top", securitycraftLoc("block/reinforced_slab_top"))
+                    .texture("bottom", bottom).texture("top", top).texture("side", side);
+            ModelBuilder<BlockModelBuilder> doubleM = models()
+                    .withExistingParent(modelName + "_double", securitycraftLoc("block/reinforced_cube_all"))
+                    .texture("all", side);
+
+            if (renderType != null){
+                bottomM = bottomM.renderType(renderType);
+                topM = topM.renderType(renderType);
+                doubleM = doubleM.renderType(renderType);
+            }
+
+            bottomModels.add(bottomM);
+            topModels.add(topM);
+            doubleModels.add(doubleM);
+        }
+
+        // ★ 每个状态挂一组模型数组 —— 和 simpleGroup 完全同构
         getVariantBuilder(block)
                 .partialState().with(ReinforcedSlabBlock.TYPE, SlabType.BOTTOM)
-                .addModels(new ConfiguredModel(slabBottom))
+                .addModels(bottomModels.stream().map(ConfiguredModel::new).toArray(ConfiguredModel[]::new))
                 .partialState().with(ReinforcedSlabBlock.TYPE, SlabType.TOP)
-                .addModels(new ConfiguredModel(slabTop))
+                .addModels(topModels.stream().map(ConfiguredModel::new).toArray(ConfiguredModel[]::new))
                 .partialState().with(ReinforcedSlabBlock.TYPE, SlabType.DOUBLE)
-                .addModels(new ConfiguredModel(slabDouble));
+                .addModels(doubleModels.stream().map(ConfiguredModel::new).toArray(ConfiguredModel[]::new));
 
-        itemModels().withExistingParent(name, modLoc("block/" + name));
+        // ---- 物品模型 ----
+        SCBEBlockModelData first = dataList.get(0);
+        String itemModelName = ForgeRegistries.BLOCKS.getKey(block).getPath();
+        if (first.itemModel() != null) {
+            ItemModelBuilder itemBuilder = itemModels().getBuilder(itemModelName)
+                    .parent(new UncheckedModelFile(first.itemModel().parentModel()));
+            first.itemModel().textures().forEach(itemBuilder::texture);
+        } else {
+            itemModels().withExistingParent(itemModelName, modLoc("block/" + first.name()));
+        }
     }
 
     private void reinforcedWall(String name, WallBlock block, Map<String, ResourceLocation> textures) {

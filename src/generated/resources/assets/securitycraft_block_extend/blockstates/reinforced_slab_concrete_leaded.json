@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "securitycraft_block_extend:block/reinforced_slab_concrete_leaded"
+    },
+    "type=double": {
+      "model": "securitycraft_block_extend:block/reinforced_slab_concrete_leaded_double"
+    },
+    "type=top": {
+      "model": "securitycraft_block_extend:block/reinforced_slab_concrete_leaded_top"
+    }
+  }
+}

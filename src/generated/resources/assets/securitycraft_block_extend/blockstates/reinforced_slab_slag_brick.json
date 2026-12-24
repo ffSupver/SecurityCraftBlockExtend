@@ -1,0 +1,82 @@
+{
+  "variants": {
+    "type=bottom": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick0"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick1"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick2"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick3"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick4"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick5"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick6"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick7"
+      }
+    ],
+    "type=double": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick0_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick1_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick2_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick3_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick4_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick5_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick6_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick7_double"
+      }
+    ],
+    "type=top": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick0_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick1_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick2_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick3_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick4_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick5_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick6_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_slag_brick7_top"
+      }
+    ]
+  }
+}

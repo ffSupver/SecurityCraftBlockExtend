@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "securitycraft_block_extend:block/reinforced_slab_treated_wood_packaged"
+    },
+    "type=double": {
+      "model": "securitycraft_block_extend:block/reinforced_slab_treated_wood_packaged_double"
+    },
+    "type=top": {
+      "model": "securitycraft_block_extend:block/reinforced_slab_treated_wood_packaged_top"
+    }
+  }
+}

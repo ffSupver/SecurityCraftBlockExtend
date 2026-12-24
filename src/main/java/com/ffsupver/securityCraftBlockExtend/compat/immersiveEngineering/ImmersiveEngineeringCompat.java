@@ -2,6 +2,7 @@ package com.ffsupver.securityCraftBlockExtend.compat.immersiveEngineering;
 
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.EnumMetals;
+import blusunrize.immersiveengineering.common.blocks.IEBaseBlock;
 import blusunrize.immersiveengineering.common.blocks.IEStairsBlock;
 import blusunrize.immersiveengineering.common.blocks.wooden.TreatedWoodStyles;
 import blusunrize.immersiveengineering.common.register.IEBlocks;
@@ -13,11 +14,14 @@ import com.ffsupver.securityCraftBlockExtend.dataGen.SCBEBlockTagData;
 import com.ffsupver.securityCraftBlockExtend.registeries.SCBEBlocks;
 import net.geforcemods.securitycraft.blocks.reinforced.BaseReinforcedBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedFallingBlock;
+import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedSlabBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedStairsBlock;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -37,6 +41,7 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
     private static final List<Supplier<ItemLike>> creativeTabItems = new ArrayList<>();
     private static final List<SCBEBlockTagData> blockTagData = new ArrayList<>();
 
+    public static final ReinforcedBlockEntry REINFORCED_COKE = registerFullSimpleBlock("reinforced_coke", IEBlocks.StoneDecoration.COKE);
     public static final ReinforcedBlockEntry REINFORCED_COKEBRICK = registerFullSimpleBlock("reinforced_cokebrick", IEBlocks.StoneDecoration.COKEBRICK);
     public static final ReinforcedBlockEntry REINFORCED_BLASTBRICK = registerFullSimpleBlock("reinforced_blastbrick", IEBlocks.StoneDecoration.BLASTBRICK);
     public static final ReinforcedBlockEntry REINFORCED_BLASTBRICK_REINFORCED = registerFullSimpleBlock("reinforced_blastbrick_reinforced", IEBlocks.StoneDecoration.BLASTBRICK_REINFORCED);
@@ -116,7 +121,7 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
         }
     }
 
-    public static final Map<TreatedWoodStyles,ReinforcedBlockEntry> TREATED_WOODS = new HashMap();
+    public static final Map<TreatedWoodStyles,ReinforcedBlockEntry> TREATED_WOODS = new HashMap<>();
 
     private static void registerTreatedWoods(){
         for(TreatedWoodStyles style : TreatedWoodStyles.values()) {
@@ -126,14 +131,38 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
 
     }
 
-    public static final Map<ReinforcedBlockEntry,RegistryObject<? extends Block>> STAIRS = new HashMap<>();
+    public static final Map<DyeColor,ReinforcedBlockEntry> SHEETMETAL_COLORED = new HashMap<>();
+    private static void registerSheetmetalColored(){
+        for (DyeColor color : DyeColor.values()){
+            IEBlocks.BlockEntry<IEBaseBlock> original = IEBlocks.MetalDecoration.COLORED_SHEETMETAL.get(color);
+            ReinforcedBlockEntry reinforcedSheetmetalC = registerFullSimpleBlock(reinforcedName(original),original);
+            SHEETMETAL_COLORED.put(color, reinforcedSheetmetalC);
+        }
+    }
 
+    public static final Map<ReinforcedBlockEntry,RegistryObject<? extends Block>> STAIRS = new HashMap<>();
+    public static final Map<ReinforcedBlockEntry,RegistryObject<? extends Block>> SLABS = new HashMap<>();
+
+    private static void registerStairs(ReinforcedBlockEntry fullBlock, BiFunction<ReinforcedBlockEntry,IEBlocks.BlockEntry<IEStairsBlock>,RegistryObject<? extends Block>> stairCreator) {
+        IEBlocks.BlockEntry<IEStairsBlock> originalStair = IEBlocks.TO_STAIRS.get(fullBlock.getOriginalBlock().getId());
+        if (originalStair!=null){
+            STAIRS.put(fullBlock, stairCreator.apply(fullBlock,originalStair));
+        }
+    }
     private static void registerStairs(Collection<ReinforcedBlockEntry> fullBlocks, BiFunction<ReinforcedBlockEntry,IEBlocks.BlockEntry<IEStairsBlock>,RegistryObject<? extends Block>> stairCreator){
         for (ReinforcedBlockEntry fullBlock : fullBlocks){
-            IEBlocks.BlockEntry<IEStairsBlock> originalStair = IEBlocks.TO_STAIRS.get(fullBlock.getOriginalBlock().getId());
-            if (originalStair!=null){
-                STAIRS.put(fullBlock, stairCreator.apply(fullBlock,originalStair));
-            }
+            registerStairs(fullBlock, stairCreator);
+        }
+    }
+    private static void registerSlabs(ReinforcedBlockEntry fullBlock, BiFunction<ReinforcedBlockEntry,IEBlocks.BlockEntry<SlabBlock>,RegistryObject<? extends Block>> stairCreator) {
+        IEBlocks.BlockEntry<SlabBlock> originalStair = IEBlocks.TO_SLAB.get(fullBlock.getOriginalBlock().getId());
+        if (originalStair!=null){
+            SLABS.put(fullBlock, stairCreator.apply(fullBlock,originalStair));
+        }
+    }
+    private static void registerSlabs(Collection<ReinforcedBlockEntry> fullBlocks, BiFunction<ReinforcedBlockEntry,IEBlocks.BlockEntry<SlabBlock>,RegistryObject<? extends Block>> stairCreator){
+        for (ReinforcedBlockEntry fullBlock : fullBlocks){
+            registerSlabs(fullBlock, stairCreator);
         }
     }
 
@@ -152,8 +181,10 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
 
         registerMetalBlocks();
         registerTreatedWoods();
+        registerSheetmetalColored();
 
-        Map<ReinforcedBlockEntry,ResourceLocation> stoneDecorationsStairs = Map.of(
+        // stairs
+        Map<ReinforcedBlockEntry,ResourceLocation> stoneDecorationsBaseBlocks = Map.of(
                 REINFORCED_SLAG_BRICK,ImmersiveEngineering.rl("block/stone_decoration/slag_brick/slag_brick"),
                 REINFORCED_CLINKER_BRICK,ImmersiveEngineering.rl("block/stone_decoration/clinker_brick/clinker_brick"),
                 REINFORCED_HEMPCRETE,ImmersiveEngineering.rl("block/stone_decoration/hempcrete/hempcrete"),
@@ -162,18 +193,33 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
                 REINFORCED_CONCRETE_BRICK,ImmersiveEngineering.rl("block/stone_decoration/concrete_brick/concrete_brick"),
                 REINFORCED_CONCRETE_TILE,ImmersiveEngineering.rl("block/stone_decoration/concrete_tile/concrete_tile")
         );
-        registerStairs(stoneDecorationsStairs.keySet(),(f,originalStair)-> registerVariantStair(
+        registerStairs(stoneDecorationsBaseBlocks.keySet(),(f,originalStair)-> registerVariantStair(
                 reinforcedName(originalStair),originalStair,
                 true, 8,
-                Map.of("all",stoneDecorationsStairs.get(f))
+                Map.of("all",stoneDecorationsBaseBlocks.get(f))
         ));
-        registerSimpleStair(
-                reinforcedName(IEBlocks.TO_STAIRS.get(REINFORCED_CONCRETE_LEADED.getOriginalBlock().getId())),
-                IEBlocks.TO_STAIRS.get(REINFORCED_CONCRETE_LEADED.getOriginalBlock().getId()),
-                true
-        );
+        registerStairs(REINFORCED_CONCRETE_LEADED, (f,originalStair)-> registerSimpleStair(reinforcedName(originalStair), originalStair, true));
 
         registerStairs(TREATED_WOODS.values(),(f,originalStair)->registerSimpleStair(reinforcedName(originalStair), originalStair, false));
+
+        // slabs
+        registerSlabs(stoneDecorationsBaseBlocks.keySet(),(f,originalSlab)-> registerVariantSlab(
+                reinforcedName(originalSlab),originalSlab,
+                true, 8,
+                Map.of("all",stoneDecorationsBaseBlocks.get(f))
+        ));
+        List<ReinforcedBlockEntry> slabBaseBlocks = List.of(
+                REINFORCED_COKE,
+                REINFORCED_COKEBRICK,REINFORCED_BLASTBRICK,REINFORCED_BLASTBRICK_REINFORCED,REINFORCED_ALLOYBRICK,
+                REINFORCED_CONCRETE_LEADED
+        );
+        registerSlabs(slabBaseBlocks,(f,originalSlab)-> registerSimpleSlab(reinforcedName(originalSlab), originalSlab, true));
+        registerSlabs(REINFORCED_INSULATING_GLASS,(f,originalSlab)-> registerSimpleSlab(reinforcedName(originalSlab), originalSlab, true,"minecraft:translucent"));
+
+        registerSlabs(TREATED_WOODS.values(),(f,originalSlab)-> registerSimpleSlab(reinforcedName(originalSlab), originalSlab, false));
+        registerSlabs(SHEETMETAL_COLORED.values(),(f,originalSlab)-> registerSimpleSlab(reinforcedName(originalSlab), originalSlab, true));
+        registerSlabs(METAL_SHEETMETALS.values(),(f,originalSlab)-> registerSimpleSlab(reinforcedName(originalSlab), originalSlab, true));
+        registerSlabs(METAL_STORAGES.values(),(f,originalSlab)-> registerSimpleSlab(reinforcedName(originalSlab), originalSlab, true));
 
         populated = true;
     }
@@ -291,6 +337,38 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
             blockModelData.add(new SCBEBlockModelData(name+i,reinforcedStair,"不使用",texturesV, SCBEBlockModelData.BlockType.STAIRS));
         }
         return reinforcedStair;
+    }
+
+    private static RegistryObject<ReinforcedSlabBlock> registerSlab(String name, IEBlocks.BlockEntry<SlabBlock> originalSlab, boolean pickaxe){
+        RegistryObject<ReinforcedSlabBlock> reinforcedSlab = SCBEBlocks.registerReinforcedBlock(name,p->new ReinforcedSlabBlock(p,originalSlab::get),SCBEBlocks.reinforcedCopySupplier(originalSlab::get,UnaryOperator.identity()),SCBEBlocks.BLOCKS);
+        SCBEBlocks.registerReinforcedBlockMapping(reinforcedSlab,reinforcedSlab);
+        blockLootData.add(new SCBEBlockLootData(reinforcedSlab, SCBEBlockLootData.BlockLootType.SLAB));
+        creativeTabItems.add(reinforcedSlab::get);
+        blockTagData.add(pickaxe ?
+                SCBEBlockTagData.mineWithPickaxe(reinforcedSlab::get) :
+                new SCBEBlockTagData.Builder(reinforcedSlab).add(BlockTags.MINEABLE_WITH_AXE).reinforced().build()
+        );
+        return reinforcedSlab;
+    }
+    private static RegistryObject<ReinforcedSlabBlock> registerSimpleSlab(String name, IEBlocks.BlockEntry<SlabBlock> originalSlab,boolean pickaxe,String renderType) {
+        RegistryObject<ReinforcedSlabBlock> reinforcedSlab = registerSlab(name, originalSlab, pickaxe);
+        blockModelData.add(new SCBEBlockModelData(name,reinforcedSlab,"不使用",Map.of("parentId",originalSlab.getId()),renderType , SCBEBlockModelData.BlockType.SLAB));
+        return reinforcedSlab;
+    }
+    private static RegistryObject<ReinforcedSlabBlock> registerSimpleSlab(String name, IEBlocks.BlockEntry<SlabBlock> originalSlab,boolean pickaxe) {
+        return registerSimpleSlab(name, originalSlab, pickaxe, null);
+    }
+    private static RegistryObject<ReinforcedSlabBlock> registerVariantSlab(String name, IEBlocks.BlockEntry<SlabBlock> originalSlab,boolean pickaxe,int variantCount,Map<String, ResourceLocation> textures) {
+        RegistryObject<ReinforcedSlabBlock> reinforcedSlab = registerSlab(name, originalSlab, pickaxe);
+        for (int i = 0; i < variantCount; i++) {
+            Map<String, ResourceLocation> texturesV = new HashMap<>();
+            for (String key : textures.keySet()) {
+                ResourceLocation t = textures.get(key);
+                texturesV.put(key, ResourceLocation.tryBuild(t.getNamespace(), t.getPath() + i));
+            }
+            blockModelData.add(new SCBEBlockModelData(name+i,reinforcedSlab,"不使用",texturesV, SCBEBlockModelData.BlockType.SLAB));
+        }
+        return reinforcedSlab;
     }
 
     private static String reinforcedName(IEBlocks.BlockEntry<? extends Block> original){

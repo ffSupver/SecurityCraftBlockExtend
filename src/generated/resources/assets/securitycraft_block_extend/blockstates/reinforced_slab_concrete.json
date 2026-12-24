@@ -1,0 +1,82 @@
+{
+  "variants": {
+    "type=bottom": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete0"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete1"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete2"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete3"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete4"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete5"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete6"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete7"
+      }
+    ],
+    "type=double": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete0_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete1_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete2_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete3_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete4_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete5_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete6_double"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete7_double"
+      }
+    ],
+    "type=top": [
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete0_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete1_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete2_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete3_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete4_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete5_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete6_top"
+      },
+      {
+        "model": "securitycraft_block_extend:block/reinforced_slab_concrete7_top"
+      }
+    ]
+  }
+}
