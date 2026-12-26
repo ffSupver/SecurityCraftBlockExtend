@@ -1175,5 +1175,8 @@
   "block.securitycraft_block_extend.reinforced_slab_sheetmetal_electrum":"Reinforced Electrum Sheetmetal Slab",
   "block.securitycraft_block_extend.reinforced_slab_sheetmetal_steel":"Reinforced Steel Sheetmetal Slab",
   "block.securitycraft_block_extend.reinforced_slab_sheetmetal_iron":"Reinforced Iron Sheetmetal Slab",
-  "block.securitycraft_block_extend.reinforced_slab_sheetmetal_gold":"Reinforced Gold Sheetmetal Slab"
+  "block.securitycraft_block_extend.reinforced_slab_sheetmetal_gold":"Reinforced Gold Sheetmetal Slab",
+  "block.securitycraft_block_extend.reinforced_capacitor_hv":"Reinforced HV Accumulator",
+  "block.securitycraft_block_extend.reinforced_capacitor_mv":"Reinforced MV Accumulator",
+  "block.securitycraft_block_extend.reinforced_capacitor_lv":"Reinforced LV Accumulator"
 }

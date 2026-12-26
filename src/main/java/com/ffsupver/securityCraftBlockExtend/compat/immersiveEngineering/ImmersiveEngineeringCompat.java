@@ -3,11 +3,17 @@ package com.ffsupver.securityCraftBlockExtend.compat.immersiveEngineering;
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.EnumMetals;
 import blusunrize.immersiveengineering.common.blocks.IEBaseBlock;
+import blusunrize.immersiveengineering.common.blocks.IEEntityBlock;
 import blusunrize.immersiveengineering.common.blocks.IEStairsBlock;
+import blusunrize.immersiveengineering.common.blocks.metal.BlockItemCapacitor;
+import blusunrize.immersiveengineering.common.blocks.metal.CapacitorBlockEntity;
 import blusunrize.immersiveengineering.common.blocks.wooden.TreatedWoodStyles;
+import blusunrize.immersiveengineering.common.config.IEServerConfig;
 import blusunrize.immersiveengineering.common.register.IEBlocks;
 import com.ffsupver.securityCraftBlockExtend.compat.Mods;
 import com.ffsupver.securityCraftBlockExtend.compat.SCBEModCompat;
+import com.ffsupver.securityCraftBlockExtend.compat.immersiveEngineering.ReinforcedCapacitorBlock.ReinforcedCapacitorBlock;
+import com.ffsupver.securityCraftBlockExtend.compat.immersiveEngineering.ReinforcedCapacitorBlock.ReinforcedCapacitorBlockEntity;
 import com.ffsupver.securityCraftBlockExtend.dataGen.SCBEBlockLootData;
 import com.ffsupver.securityCraftBlockExtend.dataGen.SCBEBlockModelData;
 import com.ffsupver.securityCraftBlockExtend.dataGen.SCBEBlockTagData;
@@ -22,8 +28,11 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
 import net.minecraftforge.registries.RegistryObject;
@@ -32,6 +41,8 @@ import java.util.*;
 import java.util.function.BiFunction;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
+
+import static com.ffsupver.securityCraftBlockExtend.compat.immersiveEngineering.ImmersiveEngineeringCompatBlockEntities.*;
 
 public class ImmersiveEngineeringCompat implements SCBEModCompat {
     private static boolean populated;
@@ -166,6 +177,22 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
         }
     }
 
+
+    public static final RegistryObject<ReinforcedCapacitorBlock> REINFORCED_CAPACITOR_HV = registerReinforcedCapacitor("reinforced_capacitor_hv",IEBlocks.MetalDevices.CAPACITOR_HV,()->REINFORCED_CAPACITOR_HV_ENTITY,IEServerConfig.MACHINES.hvCapConfig);
+    public static final RegistryObject<ReinforcedCapacitorBlock> REINFORCED_CAPACITOR_MV = registerReinforcedCapacitor("reinforced_capacitor_mv",IEBlocks.MetalDevices.CAPACITOR_MV,()->REINFORCED_CAPACITOR_MV_ENTITY,IEServerConfig.MACHINES.mvCapConfig);
+    public static final RegistryObject<ReinforcedCapacitorBlock> REINFORCED_CAPACITOR_LV = registerReinforcedCapacitor("reinforced_capacitor_lv",IEBlocks.MetalDevices.CAPACITOR_LV,()->REINFORCED_CAPACITOR_LV_ENTITY,IEServerConfig.MACHINES.lvCapConfig);
+    private static RegistryObject<ReinforcedCapacitorBlock> registerReinforcedCapacitor(String name, IEBlocks.BlockEntry<IEEntityBlock<CapacitorBlockEntity>> originalBlock,Supplier<RegistryObject<BlockEntityType<ReinforcedCapacitorBlockEntity>>> entityType,IEServerConfig.Machines.CapacitorConfig capConfig){
+        RegistryObject<ReinforcedCapacitorBlock> reinforcedCapacitorBlock = SCBEBlocks.registerBlock(
+                name,p->new ReinforcedCapacitorBlock(originalBlock::get,entityType.get(),p),
+                SCBEBlocks.reinforcedCopySupplier(originalBlock::get,UnaryOperator.identity()),SCBEBlocks.BLOCKS,
+                reg->()->new BlockItemCapacitor(reg.get(),capConfig));
+        SCBEBlocks.registerReinforcedTintBlock(reinforcedCapacitorBlock);
+        SCBEBlocks.registerReinforcedBlockMapping(reinforcedCapacitorBlock,reinforcedCapacitorBlock);
+        blockTagData.add(SCBEBlockTagData.mineWithPickaxe(reinforcedCapacitorBlock::get));
+        creativeTabItems.add(reinforcedCapacitorBlock::get);
+        return reinforcedCapacitorBlock;
+    }
+
     @Override
     public String getModId() {
         return Mods.ModIds.IMMERSIVE_ENGINEERING.ModId;
@@ -174,6 +201,9 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
     @Override
     public void init(IEventBus eventBus) {
         eventBus.addListener(EventPriority.HIGH,ImmersiveEngineeringCompat::onRegister);
+        ImmersiveEngineeringCompatBlockEntities.register(eventBus);
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                () -> () -> ImmersiveEngineeringCompatClient.register(eventBus));
     }
     private static void onRegister(RegisterEvent registerEvent){
         if (populated) return;

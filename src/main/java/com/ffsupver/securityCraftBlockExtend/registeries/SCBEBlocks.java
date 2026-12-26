@@ -106,13 +106,22 @@ public class SCBEBlocks {
             String name,
             Function<BlockBehaviour.Properties, ? extends B> constructor,
             Supplier<BlockBehaviour.Properties> properties,
-            DeferredRegister<Block> registry
+            DeferredRegister<Block> registry,
+            Function<RegistryObject<B>,Supplier<BlockItem>> itemConstructor
             ) {
         Supplier<Block> block = () -> constructor.apply(properties.get());
         @SuppressWarnings("unchecked")
         RegistryObject<B> reg = (RegistryObject<B>) registry.register(name, block);
-        SCBEItems.ITEMS.register(name, () -> new BlockItem(reg.get(), new Item.Properties()));
+        SCBEItems.ITEMS.register(name, itemConstructor.apply(reg));
         return reg;
+    }
+    public static <B extends Block> RegistryObject<B> registerBlock(
+            String name,
+            Function<BlockBehaviour.Properties, ? extends B> constructor,
+            Supplier<BlockBehaviour.Properties> properties,
+            DeferredRegister<Block> registry
+    ) {
+        return registerBlock(name, constructor, properties, registry, reg -> () -> new BlockItem(reg.get(), new Item.Properties()));
     }
 
     public static void registerReinforcedTintBlock(Supplier<? extends Block> block){

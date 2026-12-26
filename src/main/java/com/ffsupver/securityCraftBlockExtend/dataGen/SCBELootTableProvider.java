@@ -24,7 +24,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraftforge.registries.RegistryObject;
 import org.violetmoon.quark.content.building.block.VerticalSlabBlock;
 
-import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -68,15 +68,17 @@ public class SCBELootTableProvider extends LootTableProvider {
 
         @Override
         protected Iterable<Block> getKnownBlocks() {
-            List<Block> blocks = new ArrayList<>();
+            Set<Block> blocks = new HashSet<>(Set.of(SCBEBlocks.REINFORCED_WET_SPONGE.get(), SCBEBlocks.REINFORCED_REINFORCED_DEEPSLATE.get()));
+            List<SCBEBlockLootData> blockLootData = Mods.collectBlockLootData();
 
             // 原生方块
             SCBEBlocks.BLOCKS.getEntries().stream()
                     .map(RegistryObject::get)
+                    .filter(block -> blockLootData.stream().anyMatch(data -> data.block().get() == block))
                     .forEach(blocks::add);
 
             // 兼容模块方块
-            Mods.collectBlockLootData().forEach(data -> blocks.add(data.block().get()));
+            blockLootData.forEach(data -> blocks.add(data.block().get()));
 
             return blocks;
         }

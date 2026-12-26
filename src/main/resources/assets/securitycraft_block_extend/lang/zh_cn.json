@@ -1175,5 +1175,8 @@
   "block.securitycraft_block_extend.reinforced_slab_sheetmetal_electrum": "强化琥珀金板金属台阶",
   "block.securitycraft_block_extend.reinforced_slab_sheetmetal_steel": "强化钢板金属台阶",
   "block.securitycraft_block_extend.reinforced_slab_sheetmetal_iron": "强化铁板金属台阶",
-  "block.securitycraft_block_extend.reinforced_slab_sheetmetal_gold": "强化金板金属台阶"
+  "block.securitycraft_block_extend.reinforced_slab_sheetmetal_gold": "强化金板金属台阶",
+  "block.securitycraft_block_extend.reinforced_capacitor_hv":"强化高压蓄电池",
+  "block.securitycraft_block_extend.reinforced_capacitor_mv":"强化中压蓄电池",
+  "block.securitycraft_block_extend.reinforced_capacitor_lv":"强化低压蓄电池"
 }
