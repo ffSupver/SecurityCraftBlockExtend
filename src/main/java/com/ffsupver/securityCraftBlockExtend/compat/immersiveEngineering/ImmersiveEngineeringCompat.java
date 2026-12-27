@@ -2,9 +2,11 @@ package com.ffsupver.securityCraftBlockExtend.compat.immersiveEngineering;
 
 import blusunrize.immersiveengineering.ImmersiveEngineering;
 import blusunrize.immersiveengineering.api.EnumMetals;
+import blusunrize.immersiveengineering.common.blocks.BlockItemIE;
 import blusunrize.immersiveengineering.common.blocks.IEBaseBlock;
 import blusunrize.immersiveengineering.common.blocks.IEEntityBlock;
 import blusunrize.immersiveengineering.common.blocks.IEStairsBlock;
+import blusunrize.immersiveengineering.common.blocks.metal.BasicConnectorBlock;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockItemCapacitor;
 import blusunrize.immersiveengineering.common.blocks.metal.CapacitorBlockEntity;
 import blusunrize.immersiveengineering.common.blocks.wooden.TreatedWoodStyles;
@@ -14,10 +16,13 @@ import com.ffsupver.securityCraftBlockExtend.compat.Mods;
 import com.ffsupver.securityCraftBlockExtend.compat.SCBEModCompat;
 import com.ffsupver.securityCraftBlockExtend.compat.immersiveEngineering.ReinforcedCapacitorBlock.ReinforcedCapacitorBlock;
 import com.ffsupver.securityCraftBlockExtend.compat.immersiveEngineering.ReinforcedCapacitorBlock.ReinforcedCapacitorBlockEntity;
+import com.ffsupver.securityCraftBlockExtend.compat.immersiveEngineering.ReinforcedConnectorBlock.ReinforcedConnectorBlock;
+import com.ffsupver.securityCraftBlockExtend.compat.immersiveEngineering.ReinforcedConnectorBlock.ReinforcedConnectorBlockEntity;
 import com.ffsupver.securityCraftBlockExtend.dataGen.SCBEBlockLootData;
 import com.ffsupver.securityCraftBlockExtend.dataGen.SCBEBlockModelData;
 import com.ffsupver.securityCraftBlockExtend.dataGen.SCBEBlockTagData;
 import com.ffsupver.securityCraftBlockExtend.registeries.SCBEBlocks;
+import com.mojang.datafixers.util.Pair;
 import net.geforcemods.securitycraft.blocks.reinforced.BaseReinforcedBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedFallingBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedSlabBlock;
@@ -192,6 +197,31 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
         creativeTabItems.add(reinforcedCapacitorBlock::get);
         return reinforcedCapacitorBlock;
     }
+    public static final Map<Pair<String,Boolean>,RegistryObject<ReinforcedConnectorBlock<?>>> REINFORCED_ENERGY_CONNECTORS = new HashMap<>();
+    private static void registerReinforcedConnectors(){
+        registerReinforcedConnector("LV",true,()-> REINFORCED_ENERGY_CONNECTOR_LV_ENTITY_RELAY);
+        registerReinforcedConnector("LV",false,()-> REINFORCED_ENERGY_CONNECTOR_LV_ENTITY);
+        registerReinforcedConnector("MV",true,()-> REINFORCED_ENERGY_CONNECTOR_MV_ENTITY_RELAY);
+        registerReinforcedConnector("MV",false,()-> REINFORCED_ENERGY_CONNECTOR_MV_ENTITY);
+        registerReinforcedConnector("HV",true,()-> REINFORCED_ENERGY_CONNECTOR_HV_ENTITY_RELAY);
+        registerReinforcedConnector("HV",false,()-> REINFORCED_ENERGY_CONNECTOR_HV_ENTITY);
+    }
+    private static RegistryObject<ReinforcedConnectorBlock<?>> registerReinforcedConnector(String type, boolean relay, Supplier<RegistryObject<BlockEntityType<ReinforcedConnectorBlockEntity>>> entityType){
+        String name = "reinforced_connector_" + type.toLowerCase(Locale.US) + (relay ? "_relay" : "");
+        IEBlocks.BlockEntry<BasicConnectorBlock<?>> originalBlock = IEBlocks.Connectors.getEnergyConnector(type, relay);
+        RegistryObject<ReinforcedConnectorBlock<?>> reg = SCBEBlocks.registerBlock(
+                name,p->new ReinforcedConnectorBlock<>(p,entityType.get(), originalBlock::get),
+                SCBEBlocks.reinforcedCopySupplier(originalBlock::get,UnaryOperator.identity()),SCBEBlocks.BLOCKS,
+                r->()->new BlockItemIE(r.get())
+        );
+        SCBEBlocks.registerReinforcedTintBlock(reg);
+        SCBEBlocks.registerReinforcedBlockMapping(reg,reg);
+        blockTagData.add(SCBEBlockTagData.mineWithPickaxe(reg::get));
+        blockLootData.add(SCBEBlockLootData.dropSelf(reg));
+        creativeTabItems.add(reg::get);
+        REINFORCED_ENERGY_CONNECTORS.put(Pair.of(type,relay), reg);
+        return reg;
+    }
 
     @Override
     public String getModId() {
@@ -212,6 +242,7 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
         registerMetalBlocks();
         registerTreatedWoods();
         registerSheetmetalColored();
+        registerReinforcedConnectors();
 
         // stairs
         Map<ReinforcedBlockEntry,ResourceLocation> stoneDecorationsBaseBlocks = Map.of(

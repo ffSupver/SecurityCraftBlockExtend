@@ -35,6 +35,7 @@ public class ReinforcedCapacitorBlockEntity extends CapacitorBlockEntity impleme
     @Override
     public void setOwner(String uuid, String name) {
         owner = new Owner(name,uuid);
+        setChanged();
     }
 
     @Override

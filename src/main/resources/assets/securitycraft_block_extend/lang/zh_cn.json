@@ -1178,5 +1178,11 @@
   "block.securitycraft_block_extend.reinforced_slab_sheetmetal_gold": "强化金板金属台阶",
   "block.securitycraft_block_extend.reinforced_capacitor_hv":"强化高压蓄电池",
   "block.securitycraft_block_extend.reinforced_capacitor_mv":"强化中压蓄电池",
-  "block.securitycraft_block_extend.reinforced_capacitor_lv":"强化低压蓄电池"
+  "block.securitycraft_block_extend.reinforced_capacitor_lv":"强化低压蓄电池",
+  "block.securitycraft_block_extend.reinforced_connector_lv_relay":"强化低压继电器",
+  "block.securitycraft_block_extend.reinforced_connector_lv":"强化低压接线器",
+  "block.securitycraft_block_extend.reinforced_connector_mv_relay":"强化中压继电器",
+  "block.securitycraft_block_extend.reinforced_connector_mv":"强化中压接线器",
+  "block.securitycraft_block_extend.reinforced_connector_hv_relay":"强化高压继电器",
+  "block.securitycraft_block_extend.reinforced_connector_hv":"强化高压接线器"
 }

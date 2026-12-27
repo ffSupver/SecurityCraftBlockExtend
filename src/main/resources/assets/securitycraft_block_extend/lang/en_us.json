@@ -1178,5 +1178,11 @@
   "block.securitycraft_block_extend.reinforced_slab_sheetmetal_gold":"Reinforced Gold Sheetmetal Slab",
   "block.securitycraft_block_extend.reinforced_capacitor_hv":"Reinforced HV Accumulator",
   "block.securitycraft_block_extend.reinforced_capacitor_mv":"Reinforced MV Accumulator",
-  "block.securitycraft_block_extend.reinforced_capacitor_lv":"Reinforced LV Accumulator"
+  "block.securitycraft_block_extend.reinforced_capacitor_lv":"Reinforced LV Accumulator",
+  "block.securitycraft_block_extend.reinforced_connector_lv_relay":"Reinforced LV Wire Relay",
+  "block.securitycraft_block_extend.reinforced_connector_lv":"Reinforced LV Wire Connector",
+  "block.securitycraft_block_extend.reinforced_connector_mv_relay":"Reinforced MV Wire Relay",
+  "block.securitycraft_block_extend.reinforced_connector_mv":"Reinforced MV Wire Connector",
+  "block.securitycraft_block_extend.reinforced_connector_hv_relay":"Reinforced HV Wire Relay",
+  "block.securitycraft_block_extend.reinforced_connector_hv":"Reinforced HV Wire Connector"
 }
