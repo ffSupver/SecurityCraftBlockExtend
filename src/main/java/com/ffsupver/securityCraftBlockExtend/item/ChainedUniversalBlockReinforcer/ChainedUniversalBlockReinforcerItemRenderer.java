@@ -56,7 +56,7 @@ public class ChainedUniversalBlockReinforcerItemRenderer {
         );
 
         if (ChainedUniversalBlockReinforcerItem.isFillingMode(heldItem)){
-            ChainedPositionData chainedPositionData = ChainedPositionData.ZERO;
+            ChainedPositionData chainedPositionData = ChainedPositionData.ONE_BLOCK;
             CompoundTag nbt = heldItem.getOrCreateTag();
             if (nbt.contains(ChainedPositionData.NBT_TAG, CompoundTag.TAG_COMPOUND)){
                 chainedPositionData = ChainedPositionData.fromNbt(nbt.getCompound(ChainedPositionData.NBT_TAG));

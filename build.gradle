@@ -179,8 +179,8 @@ dependencies {
     runtimeOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}"))
 
     // TacZero
-    compileOnly(fg.deobf("curse.maven:timeless-and-classics-zero-1028108:8141310-sources-8141355"))
-    runtimeOnly(fg.deobf("curse.maven:timeless-and-classics-zero-1028108:8141310-sources-8141355"))
+//    compileOnly(fg.deobf("curse.maven:timeless-and-classics-zero-1028108:9623132-sources-9640557"))
+    runtimeOnly(fg.deobf("curse.maven:timeless-and-classics-zero-1028108:9623132-sources-9640557"))
 
     // The One Probe
     runtimeOnly(fg.deobf("curse.maven:the-one-probe-245211:8856919"))

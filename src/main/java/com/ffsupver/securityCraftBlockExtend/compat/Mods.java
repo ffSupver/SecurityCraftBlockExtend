@@ -33,7 +33,6 @@ public class Mods {
             addMod(ModIds.CREATE_DECO, CreateDecoCompat.class); // using REGISTRATE in CreateCompat, loading earlier than CreateCompat
             addMod(ModIds.CREATE, CreateCompat.class);
             addMod(ModIds.SIMPLYLIGHT, SimplyLightCompat.class);
-            addMod(ModIds.TACZ, TacZCompat.class);
             addMod(ModIds.QUARK, QuarkCompat.class);
             addMod(ModIds.IMMERSIVE_ENGINEERING, ImmersiveEngineeringCompat.class);
 

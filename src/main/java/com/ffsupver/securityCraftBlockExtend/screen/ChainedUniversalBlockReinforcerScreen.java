@@ -41,14 +41,13 @@ public class ChainedUniversalBlockReinforcerScreen extends AbstractContainerScre
 
         for (int i = 0; i < 6; i++) {
             final int index = i;
-            EditBox box = new EditBox(this.font, leftPos + 132, topPos + 18 + i * 11, 28, 9, Component.literal("0")){
+            EditBox box = new EditBox(this.font, leftPos + 132, topPos + 18 + i * 11, 28, 9, Component.literal("1")){
                 @Override
                 public boolean mouseScrolled(double pMouseX, double pMouseY, double pDelta) {
-                    if (pDelta > 0){
-                        setValue(String.valueOf(Integer.parseInt(getValue()) + 1));
-                    } else if (pDelta < 0){
-                        setValue(String.valueOf(Integer.parseInt(getValue()) - 1));
-                    }
+                    int cur = getValue().isEmpty() ? 1 : Integer.parseInt(getValue());
+                    int next = cur + (int) Math.signum(pDelta);
+                    if (next < 1) next = 1;
+                    setValue(String.valueOf(next));
                     return true;
                 }
             };
@@ -56,8 +55,8 @@ public class ChainedUniversalBlockReinforcerScreen extends AbstractContainerScre
             box.setBordered(false);
             box.setMaxLength(4);
             box.setValue(String.valueOf(getChainedPositionValue(this.menu.serverData,i)));
-            // 非负数
-            box.setFilter(text -> text.matches("\\d*"));
+
+            box.setFilter(text -> text.isEmpty() || text.matches("[1-9]\\d*"));
             box.setResponder(text -> {
                 if (!text.isEmpty()) {
                     int value = Integer.parseInt(text);
@@ -69,7 +68,8 @@ public class ChainedUniversalBlockReinforcerScreen extends AbstractContainerScre
         }
         this.menu.setOnPositionChanged((index,data)->{
             for (int i = 0; i < 6; i++){
-                inputs[i].setValue(String.valueOf(getChainedPositionValue(data,i)));
+                int v = getChainedPositionValue(data, i);
+                inputs[i].setValue(v > 0 ? String.valueOf(v) : "");
             }
         });
 

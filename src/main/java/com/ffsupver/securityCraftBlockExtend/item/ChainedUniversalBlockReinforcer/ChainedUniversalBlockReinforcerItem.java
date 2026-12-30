@@ -119,7 +119,7 @@ public class ChainedUniversalBlockReinforcerItem extends UniversalBlockReinforce
             }
 
             CompoundTag nbt = stack.getOrCreateTag();
-            ChainedPositionData chainedPositionData = ChainedPositionData.ZERO;
+            ChainedPositionData chainedPositionData = ChainedPositionData.ONE_BLOCK;
             ChainedUniversalBlockReinforcerFilter filter = new ChainedUniversalBlockReinforcerFilter();
             if (nbt.contains(ChainedPositionData.NBT_TAG, CompoundTag.TAG_COMPOUND)) {
                 chainedPositionData = ChainedPositionData.fromNbt(nbt.getCompound(ChainedPositionData.NBT_TAG));
@@ -222,9 +222,9 @@ public class ChainedUniversalBlockReinforcerItem extends UniversalBlockReinforce
      * 导致 targetPos 的绿框超出白框，因此该轴偏移减 1，使白框刚好包住 targetPos。
      */
     public static BlockPos getFillBoxStart(BlockPos targetPos, ChainedPositionData data) {
-        int px = data.posX() == data.x() ? data.posX() - 1 : data.posX();
-        int py = data.posY() == data.y() ? data.posY() - 1 : data.posY();
-        int pz = data.posZ() == data.z() ? data.posZ() - 1 : data.posZ();
+        int px = data.posX() > 0 ? data.posX() - 1 : 0;
+        int py = data.posY() > 0 ? data.posY() - 1 : 0;
+        int pz = data.posZ() > 0 ? data.posZ() - 1 : 0;
         return targetPos.offset(-px, -py, -pz);
     }
 }

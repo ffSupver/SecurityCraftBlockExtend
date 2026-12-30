@@ -10,7 +10,7 @@ import java.util.function.Supplier;
 
 public record ChainedPositionData(int x, int y, int z, int posX, int posY, int posZ) {
     public static final String NBT_TAG = "position_data";
-    public static final ChainedPositionData ZERO = new ChainedPositionData(0, 0, 0, 0, 0, 0);
+    public static final ChainedPositionData ONE_BLOCK = new ChainedPositionData(1, 1, 1, 1, 1, 1);
     public CompoundTag toNbt(){
         CompoundTag nbt = new CompoundTag();
         nbt.putInt("x", x);
@@ -54,12 +54,12 @@ public record ChainedPositionData(int x, int y, int z, int posX, int posY, int p
      * （出现冲突时压低 pos 而不是抬高 min，与"输入值过大变成最大值"的习惯一致）。
      */
     public ChainedPositionData clamp(int max) {
-        int cx  = Mth.clamp(x,    0, max);
-        int cy  = Mth.clamp(y,    0, max);
-        int cz  = Mth.clamp(z,    0, max);
-        int cpx = Mth.clamp(posX, 0, max);
-        int cpy = Mth.clamp(posY, 0, max);
-        int cpz = Mth.clamp(posZ, 0, max);
+        int cx  = Mth.clamp(x,    1, max);
+        int cy  = Mth.clamp(y,    1, max);
+        int cz  = Mth.clamp(z,    1, max);
+        int cpx = Mth.clamp(posX, 1, max);
+        int cpy = Mth.clamp(posY, 1, max);
+        int cpz = Mth.clamp(posZ, 1, max);
         if (cpx > cx) cpx = cx;
         if (cpy > cy) cpy = cy;
         if (cpz > cz) cpz = cz;
