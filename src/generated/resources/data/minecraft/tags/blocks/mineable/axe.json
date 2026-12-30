@@ -13,11 +13,11 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_stairs_treated_wood_vertical",
+      "id": "securitycraft_block_extend:reinforced_stairs_treated_wood_packaged",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_stairs_treated_wood_packaged",
+      "id": "securitycraft_block_extend:reinforced_stairs_treated_wood_vertical",
       "required": false
     },
     {
@@ -25,11 +25,11 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_treated_wood_vertical",
+      "id": "securitycraft_block_extend:reinforced_slab_treated_wood_packaged",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_treated_wood_packaged",
+      "id": "securitycraft_block_extend:reinforced_slab_treated_wood_vertical",
       "required": false
     },
     {

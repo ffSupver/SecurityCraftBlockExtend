@@ -6,9 +6,11 @@ import blusunrize.immersiveengineering.common.blocks.BlockItemIE;
 import blusunrize.immersiveengineering.common.blocks.IEBaseBlock;
 import blusunrize.immersiveengineering.common.blocks.IEEntityBlock;
 import blusunrize.immersiveengineering.common.blocks.IEStairsBlock;
+import blusunrize.immersiveengineering.common.blocks.generic.ScaffoldingBlock;
 import blusunrize.immersiveengineering.common.blocks.metal.BasicConnectorBlock;
 import blusunrize.immersiveengineering.common.blocks.metal.BlockItemCapacitor;
 import blusunrize.immersiveengineering.common.blocks.metal.CapacitorBlockEntity;
+import blusunrize.immersiveengineering.common.blocks.metal.MetalScaffoldingType;
 import blusunrize.immersiveengineering.common.blocks.wooden.TreatedWoodStyles;
 import blusunrize.immersiveengineering.common.config.IEServerConfig;
 import blusunrize.immersiveengineering.common.register.IEBlocks;
@@ -156,6 +158,27 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
         }
     }
 
+    public static final Map<MetalScaffoldingType,ReinforcedBlockEntry> STEEL_SCAFFOLDING = new HashMap<>();
+    public static final Map<MetalScaffoldingType,ReinforcedBlockEntry> ALU_SCAFFOLDING = new HashMap<>();
+    private static void registerMetalScaffoldings(String metal, Map<MetalScaffoldingType,ReinforcedBlockEntry> map, Map<MetalScaffoldingType, IEBlocks.BlockEntry<ScaffoldingBlock>> originalMap){
+        for(MetalScaffoldingType type : MetalScaffoldingType.values()) {
+            String originalName = metal + "_scaffolding_" + type.name().toLowerCase(Locale.ENGLISH);
+            String name = "reinforced_" + originalName;
+            IEBlocks.BlockEntry<ScaffoldingBlock> original = originalMap.get(type);
+            RegistryObject<ReinforcedScaffoldingBlock> reinforcedScaffolding = SCBEBlocks.registerBlock(
+                    name,p->new ReinforcedScaffoldingBlock(p,original::get),
+                    SCBEBlocks.reinforcedCopySupplier(original::get,UnaryOperator.identity()),SCBEBlocks.BLOCKS
+            );
+            SCBEBlocks.registerReinforcedTintBlock(reinforcedScaffolding);
+            SCBEBlocks.registerReinforcedBlockMapping(reinforcedScaffolding,reinforcedScaffolding);
+            blockModelData.add(new SCBEBlockModelData(name,reinforcedScaffolding,"block/reinforced_cube_bottom_top",Map.of("parentId",original.getId()),"minecraft:cutout", SCBEBlockModelData.BlockType.SIMPLE));
+            blockLootData.add(SCBEBlockLootData.dropSelf(reinforcedScaffolding));
+            blockTagData.add(SCBEBlockTagData.mineWithPickaxe(reinforcedScaffolding::get));
+            creativeTabItems.add(reinforcedScaffolding::get);
+            map.put(type, new ReinforcedBlockEntry(original,reinforcedScaffolding));
+        }
+    }
+
     public static final Map<ReinforcedBlockEntry,RegistryObject<? extends Block>> STAIRS = new HashMap<>();
     public static final Map<ReinforcedBlockEntry,RegistryObject<? extends Block>> SLABS = new HashMap<>();
 
@@ -243,6 +266,8 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
         registerTreatedWoods();
         registerSheetmetalColored();
         registerReinforcedConnectors();
+        registerMetalScaffoldings("alu",ALU_SCAFFOLDING,IEBlocks.MetalDecoration.ALU_SCAFFOLDING);
+        registerMetalScaffoldings("steel",STEEL_SCAFFOLDING,IEBlocks.MetalDecoration.STEEL_SCAFFOLDING);
 
         // stairs
         Map<ReinforcedBlockEntry,ResourceLocation> stoneDecorationsBaseBlocks = Map.of(
