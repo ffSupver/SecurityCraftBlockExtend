@@ -72,6 +72,10 @@
   "block.securitycraft_block_extend.reinforced_mechanical_piston":"Reinforced Mechanical Piston",
   "block.securitycraft_block_extend.reinforced_sticky_mechanical_piston":"Reinforced Sticky Mechanical Piston",
   "block.securitycraft_block_extend.reinforced_track":"Reinforced Track",
+  "block.securitycraft_block_extend.reinforced_andesite_casing":"Reinforced Andesite Casing",
+  "block.securitycraft_block_extend.reinforced_copper_casing":"Reinforced Copper Casing",
+  "block.securitycraft_block_extend.reinforced_brass_casing":"Reinforced Brass Casing",
+  "block.securitycraft_block_extend.reinforced_railway_casing":"Reinforced Train Casing",
 
   "block.securitycraft_block_extend.reinforced_copper_shingles":"Reinforced Copper Shingles",
   "block.securitycraft_block_extend.reinforced_copper_shingle_stairs":"Reinforced Copper Shingle Stairs",

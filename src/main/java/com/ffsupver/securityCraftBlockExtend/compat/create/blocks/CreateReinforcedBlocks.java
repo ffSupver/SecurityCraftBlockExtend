@@ -17,6 +17,8 @@ import com.simibubi.create.AllTags;
 import com.simibubi.create.Create;
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.decoration.RoofBlockCTBehaviour;
+import com.simibubi.create.content.decoration.encasing.CasingBlock;
+import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
 import com.simibubi.create.content.decoration.palettes.*;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.simibubi.create.content.trains.track.TrackRenderer;
@@ -47,6 +49,8 @@ import static com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinfor
 import static com.ffsupver.securityCraftBlockExtend.dataGen.SCBEBlockModelData.BlockType.*;
 import static com.simibubi.create.content.decoration.palettes.PaletteBlockPattern.LAYERED;
 import static com.simibubi.create.foundation.block.CopperBlockSet.getWeatherStatePrefix;
+import static com.simibubi.create.foundation.data.CreateRegistrate.casingConnectivity;
+import static com.simibubi.create.foundation.data.CreateRegistrate.connectedTextures;
 
 public class CreateReinforcedBlocks {
     public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(SecurityCraftBlockExtend.MODID);
@@ -277,6 +281,11 @@ public class CreateReinforcedBlocks {
             .renderer(()-> TrackRenderer::new)
             .register();
 
+    public static final BlockEntry<ReinforcedCasingBlock> REINFORCED_ANDESITE_CASING = registerReinforcedCasingBlock("reinforced_andesite_casing",AllBlocks.ANDESITE_CASING, AllSpriteShifts.ANDESITE_CASING,"block/andesite_casing");
+    public static final BlockEntry<ReinforcedCasingBlock> REINFORCED_COPPER_CASING = registerReinforcedCasingBlock("reinforced_copper_casing",AllBlocks.COPPER_CASING, AllSpriteShifts.COPPER_CASING,"block/copper_casing");
+    public static final BlockEntry<ReinforcedCasingBlock> REINFORCED_BRASS_CASING = registerReinforcedCasingBlock("reinforced_brass_casing",AllBlocks.BRASS_CASING, AllSpriteShifts.BRASS_CASING,"block/brass_casing");
+    public static final BlockEntry<ReinforcedCasingBlock> REINFORCED_RAILWAY_CASING = registerReinforcedCasingBlock("reinforced_railway_casing",AllBlocks.RAILWAY_CASING, AllSpriteShifts.RAILWAY_CASING,"block/railway_casing");
+
     public static final Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> REINFORCED_COPPER_SHINGLES = registerCopperShingles(AllBlocks.COPPER_SHINGLES,false, AllSpriteShifts.COPPER_SHINGLES::get,"copper_roof_top");
     public static final Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> REINFORCED_WAXED_COPPER_SHINGLES = registerCopperShingles(AllBlocks.COPPER_SHINGLES,true,AllSpriteShifts.COPPER_SHINGLES::get,"copper_roof_top");
     public static final Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> REINFORCED_COPPER_TILES = registerCopperShingles(AllBlocks.COPPER_TILES,false, AllSpriteShifts.COPPER_TILES::get,"copper_roof_top");
@@ -358,6 +367,20 @@ public class CreateReinforcedBlocks {
                 creativeTabItems.add(reg::get);
             });
         });
+    }
+
+    private static BlockEntry<ReinforcedCasingBlock> registerReinforcedCasingBlock(String name, BlockEntry<CasingBlock> originalBlock,CTSpriteShiftEntry ctSpriteShiftEntry, String texture){
+        BlockEntry<ReinforcedCasingBlock> r = registerReinforcedBlock(name,p->new ReinforcedCasingBlock(p, originalBlock.get()),
+                builder->builder
+                        .properties(p->SCBEBlocks.reinforcedCopy(originalBlock.get(),UnaryOperator.identity()))
+                        .onRegister(connectedTextures(() -> new EncasedCTBehaviour(ctSpriteShiftEntry)))
+                        .onRegister(casingConnectivity((b,cc)->cc.makeCasing(b,ctSpriteShiftEntry)))
+        );
+        SCBEBlocks.registerReinforcedBlockMapping(r,r);
+        blockModelData.add(new SCBEBlockModelData(name,r,"block/reinforced_cube_all",Map.of("all",Create.asResource(texture))));
+        blockLootData.add(SCBEBlockLootData.dropSelf(r));
+        blockTagData.add(new SCBEBlockTagData.Builder(r).add(BlockTags.MINEABLE_WITH_AXE).add(BlockTags.MINEABLE_WITH_PICKAXE).add(AllTags.AllBlockTags.CASING.tag).reinforced().build());
+        return r;
     }
 
     public static void registerPaletteStoneBlocks(AllPaletteStoneTypes stoneTypes) {
