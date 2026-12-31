@@ -4,6 +4,8 @@ import com.ffsupver.securityCraftBlockExtend.SecurityCraftBlockExtend;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.mechanicalPiston.ReinforcedMechanicalPistonBlock;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.mechanicalPiston.ReinforcedMechanicalPistonBlockEntity;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.mechanicalPiston.ReinforcedMechanicalPistonRenderer;
+import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedEncasedShaft.ReinforcedEncasedShaft;
+import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedEncasedShaft.ReinforcedEncasedShaftEntity;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedTrack.ReinforcedTrack;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedTrack.ReinforcedTrackBlockItem;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedTrack.ReinforcedTrackEntity;
@@ -20,7 +22,9 @@ import com.simibubi.create.content.decoration.RoofBlockCTBehaviour;
 import com.simibubi.create.content.decoration.encasing.CasingBlock;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
 import com.simibubi.create.content.decoration.palettes.*;
+import com.simibubi.create.content.kinetics.base.ShaftRenderer;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedShaftBlock;
 import com.simibubi.create.content.trains.track.TrackRenderer;
 import com.simibubi.create.content.trains.track.TrackVisual;
 import com.simibubi.create.foundation.block.CopperBlockSet;
@@ -285,6 +289,13 @@ public class CreateReinforcedBlocks {
     public static final BlockEntry<ReinforcedCasingBlock> REINFORCED_COPPER_CASING = registerReinforcedCasingBlock("reinforced_copper_casing",AllBlocks.COPPER_CASING, AllSpriteShifts.COPPER_CASING,"block/copper_casing");
     public static final BlockEntry<ReinforcedCasingBlock> REINFORCED_BRASS_CASING = registerReinforcedCasingBlock("reinforced_brass_casing",AllBlocks.BRASS_CASING, AllSpriteShifts.BRASS_CASING,"block/brass_casing");
     public static final BlockEntry<ReinforcedCasingBlock> REINFORCED_RAILWAY_CASING = registerReinforcedCasingBlock("reinforced_railway_casing",AllBlocks.RAILWAY_CASING, AllSpriteShifts.RAILWAY_CASING,"block/railway_casing");
+    public static final BlockEntry<ReinforcedEncasedShaft> REINFORCED_ANDESITE_ENCASED_SHAFT = registerReinforcedEncasedShaftBlock("reinforced_andesite_encased_shaft",REINFORCED_ANDESITE_CASING,AllBlocks.ANDESITE_ENCASED_SHAFT, AllSpriteShifts.ANDESITE_CASING,"block/andesite_casing","block/gearbox");
+    public static final BlockEntry<ReinforcedEncasedShaft> REINFORCED_BRASS_ENCASED_SHAFT = registerReinforcedEncasedShaftBlock("reinforced_brass_encased_shaft",REINFORCED_BRASS_CASING,AllBlocks.BRASS_ENCASED_SHAFT, AllSpriteShifts.BRASS_CASING,"block/brass_casing","block/gearbox");
+    public static final BlockEntityEntry<ReinforcedEncasedShaftEntity> REINFORCED_ENCASED_SHAFT_ENTITY = REGISTRATE.blockEntity("reinforced_encased_shaft",ReinforcedEncasedShaftEntity::new)
+            .visual(() -> SingleAxisRotatingVisual::shaft, false)
+            .validBlocks(REINFORCED_ANDESITE_ENCASED_SHAFT,REINFORCED_BRASS_ENCASED_SHAFT)
+            .renderer(() -> ShaftRenderer::new)
+            .register();
 
     public static final Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> REINFORCED_COPPER_SHINGLES = registerCopperShingles(AllBlocks.COPPER_SHINGLES,false, AllSpriteShifts.COPPER_SHINGLES::get,"copper_roof_top");
     public static final Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> REINFORCED_WAXED_COPPER_SHINGLES = registerCopperShingles(AllBlocks.COPPER_SHINGLES,true,AllSpriteShifts.COPPER_SHINGLES::get,"copper_roof_top");
@@ -379,6 +390,23 @@ public class CreateReinforcedBlocks {
         SCBEBlocks.registerReinforcedBlockMapping(r,r);
         blockModelData.add(new SCBEBlockModelData(name,r,"block/reinforced_cube_all",Map.of("all",Create.asResource(texture))));
         blockLootData.add(SCBEBlockLootData.dropSelf(r));
+        blockTagData.add(new SCBEBlockTagData.Builder(r).add(BlockTags.MINEABLE_WITH_AXE).add(BlockTags.MINEABLE_WITH_PICKAXE).add(AllTags.AllBlockTags.CASING.tag).reinforced().build());
+        return r;
+    }
+    private static BlockEntry<ReinforcedEncasedShaft> registerReinforcedEncasedShaftBlock(String name,BlockEntry<ReinforcedCasingBlock> casingBlock, BlockEntry<EncasedShaftBlock> originalBlock, CTSpriteShiftEntry ctSpriteShiftEntry, String casingTexture, String openingTexture) {
+        BlockEntry<ReinforcedEncasedShaft> r = registerReinforcedBlock(name, p->new ReinforcedEncasedShaft(p,casingBlock::get, originalBlock.get()),
+                builder->builder
+                        .properties(p->SCBEBlocks.reinforcedCopy(originalBlock.get(),UnaryOperator.identity()))
+                        .onRegister(connectedTextures(() -> new EncasedCTBehaviour(ctSpriteShiftEntry)))
+                        .onRegister(casingConnectivity((b,cc)->cc.make(
+                                b,ctSpriteShiftEntry, (blockState,f)-> f.getAxis() != blockState.getValue(EncasedShaftBlock.AXIS)
+                        ))),true,false
+        );
+        SCBEBlocks.registerReinforcedBlockMapping(r,r);
+        Map<String,ResourceLocation> textures = Map.of("casing",Create.asResource(casingTexture),"opening",Create.asResource(openingTexture));
+        blockModelData.add(new SCBEBlockModelData(name,r,SecurityCraftBlockExtend.asResource("block/reinforced_encased_shaft/block"),textures,null, ENCASED_SHAFT,
+                new SCBEBlockModelData(name,r,SecurityCraftBlockExtend.asResource("block/reinforced_encased_shaft/item"),textures, SIMPLE)));
+        blockLootData.add(new SCBEBlockLootData(r, SCBEBlockLootData.BlockLootType.SPECIAL,Set.of(AllBlocks.SHAFT)));
         blockTagData.add(new SCBEBlockTagData.Builder(r).add(BlockTags.MINEABLE_WITH_AXE).add(BlockTags.MINEABLE_WITH_PICKAXE).add(AllTags.AllBlockTags.CASING.tag).reinforced().build());
         return r;
     }
@@ -910,7 +938,7 @@ public class CreateReinforcedBlocks {
     public static <B extends Block> BlockEntry<B> registerReinforcedBlock(String name, Function<BlockBehaviour.Properties,B> reinforcedBlock, Consumer<BlockBuilder<B, CreateRegistrate>> blockBuilderConsumer) {
         return registerReinforcedBlock(name, reinforcedBlock, blockBuilderConsumer, true);
     }
-    public static <B extends Block> BlockEntry<B> registerReinforcedBlock(String name, Function<BlockBehaviour.Properties,B> reinforcedBlock, Consumer<BlockBuilder<B, CreateRegistrate>> blockBuilderConsumer,boolean registerReinforcedTint) {
+    public static <B extends Block> BlockEntry<B> registerReinforcedBlock(String name, Function<BlockBehaviour.Properties,B> reinforcedBlock, Consumer<BlockBuilder<B, CreateRegistrate>> blockBuilderConsumer,boolean registerReinforcedTint,boolean addToCreateTab) {
         BlockBuilder<B, CreateRegistrate> builder = REGISTRATE
                 .block(name,
                         reinforcedBlock::apply)
@@ -928,8 +956,13 @@ public class CreateReinforcedBlocks {
         if (registerReinforcedTint){
             SCBEBlocks.registerReinforcedTintBlock(blockEntry);
         }
-        creativeTabItems.add(blockEntry::get);
+        if (addToCreateTab){
+            creativeTabItems.add(blockEntry::get);
+        }
         return blockEntry;
+    }
+    public static <B extends Block> BlockEntry<B> registerReinforcedBlock(String name, Function<BlockBehaviour.Properties,B> reinforcedBlock, Consumer<BlockBuilder<B, CreateRegistrate>> blockBuilderConsumer,boolean registerReinforcedTint) {
+        return registerReinforcedBlock(name, reinforcedBlock, blockBuilderConsumer, registerReinforcedTint, true);
     }
 
     public static List<Supplier<ItemLike>> getCreativeTabItems() {

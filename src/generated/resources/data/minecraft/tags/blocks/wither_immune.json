@@ -509,6 +509,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_stairs_clinker_brick",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_stairs_hempcrete",
       "required": false
     },
@@ -517,7 +521,7 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_stairs_slag_brick",
+      "id": "securitycraft_block_extend:reinforced_stairs_concrete_tile",
       "required": false
     },
     {
@@ -525,23 +529,15 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_stairs_concrete_tile",
-      "required": false
-    },
-    {
       "id": "securitycraft_block_extend:reinforced_stairs_concrete_brick",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_stairs_clinker_brick",
+      "id": "securitycraft_block_extend:reinforced_stairs_slag_brick",
       "required": false
     },
     {
       "id": "securitycraft_block_extend:reinforced_stairs_concrete_leaded",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_stairs_treated_wood_horizontal",
       "required": false
     },
     {
@@ -550,6 +546,10 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_stairs_treated_wood_packaged",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_stairs_treated_wood_horizontal",
       "required": false
     },
     {
@@ -577,6 +577,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_slab_clinker_brick",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_slab_hempcrete",
       "required": false
     },
@@ -585,7 +589,7 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_slag_brick",
+      "id": "securitycraft_block_extend:reinforced_slab_concrete_tile",
       "required": false
     },
     {
@@ -593,15 +597,11 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_concrete_tile",
-      "required": false
-    },
-    {
       "id": "securitycraft_block_extend:reinforced_slab_concrete_brick",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_clinker_brick",
+      "id": "securitycraft_block_extend:reinforced_slab_slag_brick",
       "required": false
     },
     {
@@ -633,10 +633,6 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_treated_wood_horizontal",
-      "required": false
-    },
-    {
       "id": "securitycraft_block_extend:reinforced_slab_treated_wood_vertical",
       "required": false
     },
@@ -645,19 +641,7 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_lime",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_magenta",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_light_gray",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_gray",
+      "id": "securitycraft_block_extend:reinforced_slab_treated_wood_horizontal",
       "required": false
     },
     {
@@ -665,15 +649,19 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_orange",
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_purple",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_yellow",
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_lime",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_green",
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_light_gray",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_magenta",
       "required": false
     },
     {
@@ -681,19 +669,15 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_black",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_white",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_purple",
-      "required": false
-    },
-    {
       "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_blue",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_green",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_yellow",
       "required": false
     },
     {
@@ -701,11 +685,27 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_light_blue",
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_cyan",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_cyan",
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_orange",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_gray",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_white",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_black",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_colored_light_blue",
       "required": false
     },
     {
@@ -713,7 +713,7 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_iron",
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_silver",
       "required": false
     },
     {
@@ -721,31 +721,11 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_aluminum",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_silver",
-      "required": false
-    },
-    {
       "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_nickel",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_copper",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_uranium",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_constantan",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_lead",
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_aluminum",
       "required": false
     },
     {
@@ -753,15 +733,27 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_uranium",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_lead",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_copper",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_constantan",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_slab_sheetmetal_iron",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_slab_storage_electrum",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_slab_storage_steel",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_slab_storage_aluminum",
       "required": false
     },
     {
@@ -769,7 +761,15 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_slab_storage_steel",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_slab_storage_nickel",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_slab_storage_aluminum",
       "required": false
     },
     {
@@ -777,11 +777,11 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_storage_constantan",
+      "id": "securitycraft_block_extend:reinforced_slab_storage_lead",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_slab_storage_lead",
+      "id": "securitycraft_block_extend:reinforced_slab_storage_constantan",
       "required": false
     },
     {
@@ -934,6 +934,14 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_railway_casing",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_andesite_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_brass_encased_shaft",
       "required": false
     },
     {
@@ -4517,7 +4525,7 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_red_industrial_iron_lamp",
+      "id": "securitycraft_block_extend:reinforced_green_industrial_iron_lamp",
       "required": false
     },
     {
@@ -4525,23 +4533,11 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_red_industrial_iron_lamp",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_blue_industrial_iron_lamp",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_green_industrial_iron_lamp",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_red_iron_lamp",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_yellow_iron_lamp",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_blue_iron_lamp",
       "required": false
     },
     {
@@ -4549,15 +4545,15 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_red_copper_lamp",
+      "id": "securitycraft_block_extend:reinforced_yellow_iron_lamp",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_yellow_copper_lamp",
+      "id": "securitycraft_block_extend:reinforced_red_iron_lamp",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_blue_copper_lamp",
+      "id": "securitycraft_block_extend:reinforced_blue_iron_lamp",
       "required": false
     },
     {
@@ -4565,15 +4561,15 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_red_brass_lamp",
+      "id": "securitycraft_block_extend:reinforced_yellow_copper_lamp",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_yellow_brass_lamp",
+      "id": "securitycraft_block_extend:reinforced_red_copper_lamp",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_blue_brass_lamp",
+      "id": "securitycraft_block_extend:reinforced_blue_copper_lamp",
       "required": false
     },
     {
@@ -4581,15 +4577,15 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_red_andesite_lamp",
+      "id": "securitycraft_block_extend:reinforced_yellow_brass_lamp",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_yellow_andesite_lamp",
+      "id": "securitycraft_block_extend:reinforced_red_brass_lamp",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_blue_andesite_lamp",
+      "id": "securitycraft_block_extend:reinforced_blue_brass_lamp",
       "required": false
     },
     {
@@ -4597,7 +4593,19 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_red_zinc_lamp",
+      "id": "securitycraft_block_extend:reinforced_yellow_andesite_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_red_andesite_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_blue_andesite_lamp",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_green_zinc_lamp",
       "required": false
     },
     {
@@ -4605,11 +4613,11 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_blue_zinc_lamp",
+      "id": "securitycraft_block_extend:reinforced_red_zinc_lamp",
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_green_zinc_lamp",
+      "id": "securitycraft_block_extend:reinforced_blue_zinc_lamp",
       "required": false
     }
   ]

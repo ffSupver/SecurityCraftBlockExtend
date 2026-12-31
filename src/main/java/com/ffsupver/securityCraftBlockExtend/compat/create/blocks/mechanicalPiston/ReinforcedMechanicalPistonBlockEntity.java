@@ -63,7 +63,7 @@ public class ReinforcedMechanicalPistonBlockEntity
     @Override
     protected void read(CompoundTag compound, boolean clientPacket) {
         owner.load(compound);
-        super.read(compound, clientPacket);      // 处理 extensionLength
+        super.read(compound, clientPacket);
     }
 
     @Override

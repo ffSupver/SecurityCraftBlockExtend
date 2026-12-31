@@ -62,6 +62,7 @@ public class SCBELootTableProvider extends LootTableProvider {
                     case VERTICAL_SLAB -> add(block,createVerticalSlabItemTable(block));
                     case CREATEDECO_CATWALK_RAILING  -> add(block, createCatwalkRailingItemTable(block));
                     case CREATEDECO_CATWALK_STAIRS -> add(block, createCatwalkStairsItemTable(block));
+                    case SPECIAL -> add(block,createSpecialItemTable(block,data));
                 }
             }
         }
@@ -142,6 +143,16 @@ public class SCBELootTableProvider extends LootTableProvider {
             return LootTable.lootTable()
                     .withPool(stairsPool)
                     .withPool(railingPool);
+        }
+
+        protected LootTable.Builder createSpecialItemTable(Block pBlock, SCBEBlockLootData data) {
+            LootPool.Builder pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F));
+            if (data.items() != null){
+                data.items().forEach(item -> pool.add(this.applyExplosionDecay(item, LootItem.lootTableItem(item))));
+            }else {
+                pool.add(this.applyExplosionDecay(pBlock, LootItem.lootTableItem(pBlock)));
+            }
+            return LootTable.lootTable().withPool(pool);
         }
     }
 }

@@ -27,7 +27,8 @@ public class SCBEBlockModelData {
         LADDER,
         PRESSURE_PLATE,
         BUTTON,
-        POST_QUARK
+        POST_QUARK,
+        ENCASED_SHAFT
     }
 
     private final String name;

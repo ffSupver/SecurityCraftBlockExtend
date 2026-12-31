@@ -15,6 +15,14 @@
     {
       "id": "securitycraft_block_extend:reinforced_railway_casing",
       "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_andesite_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_brass_encased_shaft",
+      "required": false
     }
   ]
 }

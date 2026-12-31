@@ -91,6 +91,7 @@ public class SCBEBlockStateProvider extends BlockStateProvider {
                 case PRESSURE_PLATE -> reinforcedPressurePlate(data.name(), data.block().get(), data.parentModel(), data.textures(),data.renderType());
                 case BUTTON -> reinforcedButton(data.name(), data.block().get(), data.parentModel(), data.textures(), data.renderType());
                 case POST_QUARK -> reinforcedWoodPost(data.name(), data.block().get(), data.parentModel(), data.textures());
+                case ENCASED_SHAFT -> reinforcedEncasedShaft(data);
             }
         }
 
@@ -986,6 +987,38 @@ public class SCBEBlockStateProvider extends BlockStateProvider {
                     .texture("texture", texture);
         }else {
             itemModels().withExistingParent(name, modLoc("block/"+name));
+        }
+    }
+
+    private void reinforcedEncasedShaft(SCBEBlockModelData data) {
+        String name = data.name();
+        Block block = data.block().get();
+
+        // 方块模型：单一模型，纹理原样透传（casing / opening 等），不经过 resolveTextureSet
+        BlockModelBuilder blockModel = models().getBuilder(name)
+                .parent(new UncheckedModelFile(data.parentModel()));
+        if (data.renderType() != null && !data.renderType().isEmpty()) {
+            blockModel.renderType(data.renderType());
+        }
+        data.textures().forEach(blockModel::texture);
+
+        // blockstate：三轴共用同一个模型，靠 x/y 旋转区分，uvlock=true
+        getVariantBuilder(block)
+                .partialState().with(BlockStateProperties.AXIS, Direction.Axis.X)
+                .modelForState().modelFile(blockModel).uvLock(true).rotationX(90).rotationY(90).addModel()
+                .partialState().with(BlockStateProperties.AXIS, Direction.Axis.Y)
+                .modelForState().modelFile(blockModel).uvLock(true).addModel()
+                .partialState().with(BlockStateProperties.AXIS, Direction.Axis.Z)
+                .modelForState().modelFile(blockModel).uvLock(true).rotationX(90).rotationY(180).addModel();
+
+        // 物品模型：支持自定义 parent + 纹理
+        SCBEBlockModelData item = data.itemModel();
+        if (item != null) {
+            ItemModelBuilder itemBuilder = itemModels().getBuilder(name)
+                    .parent(new UncheckedModelFile(item.parentModel()));
+            item.textures().forEach(itemBuilder::texture);
+        } else {
+            itemModels().withExistingParent(name, modLoc("block/" + name));
         }
     }
 

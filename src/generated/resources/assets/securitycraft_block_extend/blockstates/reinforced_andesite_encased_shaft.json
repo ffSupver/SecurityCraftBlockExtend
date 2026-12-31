@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "securitycraft_block_extend:block/reinforced_andesite_encased_shaft",
+      "uvlock": true,
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "securitycraft_block_extend:block/reinforced_andesite_encased_shaft",
+      "uvlock": true
+    },
+    "axis=z": {
+      "model": "securitycraft_block_extend:block/reinforced_andesite_encased_shaft",
+      "uvlock": true,
+      "x": 90,
+      "y": 180
+    }
+  }
+}
