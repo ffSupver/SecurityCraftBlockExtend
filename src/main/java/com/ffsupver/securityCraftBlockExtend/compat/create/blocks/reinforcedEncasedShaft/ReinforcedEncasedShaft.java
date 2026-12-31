@@ -72,6 +72,8 @@ public class ReinforcedEncasedShaft extends AbstractEncasedShaftBlock implements
                                BlockHitResult ray) {
         KineticBlockEntity.switchToBlockState(level, pos, defaultBlockState()
                 .setValue(RotatedPillarKineticBlock.AXIS, state.getValue(RotatedPillarKineticBlock.AXIS)));
+        if (player != null)
+            MinecraftForge.EVENT_BUS.post(new OwnershipEvent(level, pos, player));
     }
 
     @Override

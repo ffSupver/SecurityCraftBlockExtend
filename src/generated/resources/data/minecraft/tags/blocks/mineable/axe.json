@@ -13,6 +13,10 @@
       "required": false
     },
     {
+      "id": "securitycraft_block_extend:reinforced_stairs_treated_wood_horizontal",
+      "required": false
+    },
+    {
       "id": "securitycraft_block_extend:reinforced_stairs_treated_wood_vertical",
       "required": false
     },
@@ -21,7 +25,7 @@
       "required": false
     },
     {
-      "id": "securitycraft_block_extend:reinforced_stairs_treated_wood_horizontal",
+      "id": "securitycraft_block_extend:reinforced_slab_treated_wood_horizontal",
       "required": false
     },
     {
@@ -30,10 +34,6 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_slab_treated_wood_packaged",
-      "required": false
-    },
-    {
-      "id": "securitycraft_block_extend:reinforced_slab_treated_wood_horizontal",
       "required": false
     },
     {
@@ -58,6 +58,22 @@
     },
     {
       "id": "securitycraft_block_extend:reinforced_brass_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_andesite_encased_cogwheel",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_andesite_encased_large_cogwheel",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_brass_encased_cogwheel",
+      "required": false
+    },
+    {
+      "id": "securitycraft_block_extend:reinforced_brass_encased_large_cogwheel",
       "required": false
     },
     {

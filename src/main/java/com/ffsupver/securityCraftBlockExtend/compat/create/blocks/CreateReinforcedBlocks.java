@@ -4,6 +4,8 @@ import com.ffsupver.securityCraftBlockExtend.SecurityCraftBlockExtend;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.mechanicalPiston.ReinforcedMechanicalPistonBlock;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.mechanicalPiston.ReinforcedMechanicalPistonBlockEntity;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.mechanicalPiston.ReinforcedMechanicalPistonRenderer;
+import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedEncasedCogwheelBlock.ReinforcedEncasedCogwheelBlock;
+import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedEncasedCogwheelBlock.ReinforcedEncasedCogwheelBlockEntity;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedEncasedShaft.ReinforcedEncasedShaft;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedEncasedShaft.ReinforcedEncasedShaftEntity;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedTrack.ReinforcedTrack;
@@ -21,10 +23,11 @@ import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.decoration.RoofBlockCTBehaviour;
 import com.simibubi.create.content.decoration.encasing.CasingBlock;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
+import com.simibubi.create.content.decoration.encasing.EncasingRegistry;
 import com.simibubi.create.content.decoration.palettes.*;
 import com.simibubi.create.content.kinetics.base.ShaftRenderer;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
-import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedShaftBlock;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.*;
 import com.simibubi.create.content.trains.track.TrackRenderer;
 import com.simibubi.create.content.trains.track.TrackVisual;
 import com.simibubi.create.foundation.block.CopperBlockSet;
@@ -35,8 +38,10 @@ import com.tterrag.registrate.providers.ProviderType;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
+import net.createmod.catnip.data.Couple;
 import net.geforcemods.securitycraft.SCTags;
 import net.geforcemods.securitycraft.blocks.reinforced.*;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.BlockItem;
@@ -296,6 +301,20 @@ public class CreateReinforcedBlocks {
             .validBlocks(REINFORCED_ANDESITE_ENCASED_SHAFT,REINFORCED_BRASS_ENCASED_SHAFT)
             .renderer(() -> ShaftRenderer::new)
             .register();
+    public static final BlockEntry<ReinforcedEncasedCogwheelBlock> REINFORCED_ANDESITE_COGWHEEL = registerReinforcedEncasedCogwheelBlock("reinforced_andesite_encased_cogwheel",REINFORCED_ANDESITE_CASING,AllBlocks.ANDESITE_ENCASED_COGWHEEL, false, AllSpriteShifts.ANDESITE_CASING,AllSpriteShifts.ANDESITE_ENCASED_COGWHEEL_SIDE, AllSpriteShifts.ANDESITE_ENCASED_COGWHEEL_OTHERSIDE);
+    public static final BlockEntry<ReinforcedEncasedCogwheelBlock> REINFORCED_ANDESITE_LARGE_COGWHEEL = registerReinforcedEncasedCogwheelBlock("reinforced_andesite_encased_large_cogwheel",REINFORCED_ANDESITE_CASING,AllBlocks.ANDESITE_ENCASED_LARGE_COGWHEEL, true, AllSpriteShifts.ANDESITE_CASING,null,null);
+    public static final BlockEntry<ReinforcedEncasedCogwheelBlock> REINFORCED_BRASS_COGWHEEL = registerReinforcedEncasedCogwheelBlock("reinforced_brass_encased_cogwheel",REINFORCED_BRASS_CASING,AllBlocks.BRASS_ENCASED_COGWHEEL, false, AllSpriteShifts.BRASS_CASING,AllSpriteShifts.BRASS_ENCASED_COGWHEEL_SIDE, AllSpriteShifts.BRASS_ENCASED_COGWHEEL_OTHERSIDE);
+    public static final BlockEntry<ReinforcedEncasedCogwheelBlock> REINFORCED_BRASS_LARGE_COGWHEEL = registerReinforcedEncasedCogwheelBlock("reinforced_brass_encased_large_cogwheel",REINFORCED_BRASS_CASING,AllBlocks.BRASS_ENCASED_LARGE_COGWHEEL, true, AllSpriteShifts.BRASS_CASING,null,null);
+    public static final BlockEntityEntry<ReinforcedEncasedCogwheelBlockEntity> REINFORCED_ENCASED_COGWHEEL_ENTITY = REGISTRATE.blockEntity("reinforced_encased_cogwheel",ReinforcedEncasedCogwheelBlockEntity::new)
+            .visual(() -> EncasedCogVisual::small, false)
+            .validBlocks(REINFORCED_ANDESITE_COGWHEEL,REINFORCED_BRASS_COGWHEEL)
+            .renderer(() -> EncasedCogRenderer::small)
+            .register();
+    public static final BlockEntityEntry<ReinforcedEncasedCogwheelBlockEntity> REINFORCED_ENCASED_LARGE_COGWHEEL_ENTITY = REGISTRATE.blockEntity("reinforced_encased_large_cogwheel",ReinforcedEncasedCogwheelBlockEntity::new)
+            .visual(() -> EncasedCogVisual::large, false)
+            .validBlocks(REINFORCED_ANDESITE_LARGE_COGWHEEL,REINFORCED_BRASS_LARGE_COGWHEEL)
+            .renderer(() -> EncasedCogRenderer::large)
+            .register();
 
     public static final Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> REINFORCED_COPPER_SHINGLES = registerCopperShingles(AllBlocks.COPPER_SHINGLES,false, AllSpriteShifts.COPPER_SHINGLES::get,"copper_roof_top");
     public static final Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> REINFORCED_WAXED_COPPER_SHINGLES = registerCopperShingles(AllBlocks.COPPER_SHINGLES,true,AllSpriteShifts.COPPER_SHINGLES::get,"copper_roof_top");
@@ -397,6 +416,7 @@ public class CreateReinforcedBlocks {
         BlockEntry<ReinforcedEncasedShaft> r = registerReinforcedBlock(name, p->new ReinforcedEncasedShaft(p,casingBlock::get, originalBlock.get()),
                 builder->builder
                         .properties(p->SCBEBlocks.reinforcedCopy(originalBlock.get(),UnaryOperator.identity()))
+                        .transform(EncasingRegistry.addVariantTo(AllBlocks.SHAFT))
                         .onRegister(connectedTextures(() -> new EncasedCTBehaviour(ctSpriteShiftEntry)))
                         .onRegister(casingConnectivity((b,cc)->cc.make(
                                 b,ctSpriteShiftEntry, (blockState,f)-> f.getAxis() != blockState.getValue(EncasedShaftBlock.AXIS)
@@ -407,6 +427,28 @@ public class CreateReinforcedBlocks {
         blockModelData.add(new SCBEBlockModelData(name,r,SecurityCraftBlockExtend.asResource("block/reinforced_encased_shaft/block"),textures,null, ENCASED_SHAFT,
                 new SCBEBlockModelData(name,r,SecurityCraftBlockExtend.asResource("block/reinforced_encased_shaft/item"),textures, SIMPLE)));
         blockLootData.add(new SCBEBlockLootData(r, SCBEBlockLootData.BlockLootType.SPECIAL,Set.of(AllBlocks.SHAFT)));
+        blockTagData.add(new SCBEBlockTagData.Builder(r).add(BlockTags.MINEABLE_WITH_AXE).add(BlockTags.MINEABLE_WITH_PICKAXE).add(AllTags.AllBlockTags.CASING.tag).reinforced().build());
+        return r;
+    }
+
+    private static BlockEntry<ReinforcedEncasedCogwheelBlock> registerReinforcedEncasedCogwheelBlock(String name, BlockEntry<ReinforcedCasingBlock> casingBlock, BlockEntry<EncasedCogwheelBlock> originalBlock,boolean isLarge , CTSpriteShiftEntry casingShift, CTSpriteShiftEntry sideShift, CTSpriteShiftEntry otherSideShift) {
+        BlockEntry<ReinforcedEncasedCogwheelBlock> r = registerReinforcedBlock(name, p->new ReinforcedEncasedCogwheelBlock(p,casingBlock::get, originalBlock.get(),isLarge),builder-> {
+                    builder
+                            .properties(p -> SCBEBlocks.reinforcedCopy(originalBlock.get(), UnaryOperator.identity()))
+                            .transform(EncasingRegistry.addVariantTo(isLarge ? AllBlocks.LARGE_COGWHEEL : AllBlocks.COGWHEEL))
+                            .onRegister(CreateRegistrate.casingConnectivity((block, cc) -> cc.make(block, casingShift,
+                                    (s, f) -> f.getAxis() == s.getValue(EncasedCogwheelBlock.AXIS)
+                                            && !s.getValue(f.getAxisDirection() == Direction.AxisDirection.POSITIVE ? EncasedCogwheelBlock.TOP_SHAFT
+                                            : EncasedCogwheelBlock.BOTTOM_SHAFT))));
+                    if (isLarge){
+                        builder.onRegister(connectedTextures(() -> new EncasedCogCTBehaviour(casingShift)));
+                    }else {
+                        builder.onRegister(connectedTextures(() -> new EncasedCogCTBehaviour(casingShift, Couple.create(sideShift, otherSideShift))));
+                    }
+                }
+        );
+        SCBEBlocks.registerReinforcedBlockMapping(r,r);
+        blockLootData.add(new SCBEBlockLootData(r, SCBEBlockLootData.BlockLootType.SPECIAL,Set.of(isLarge ? AllBlocks.LARGE_COGWHEEL : AllBlocks.COGWHEEL)));
         blockTagData.add(new SCBEBlockTagData.Builder(r).add(BlockTags.MINEABLE_WITH_AXE).add(BlockTags.MINEABLE_WITH_PICKAXE).add(AllTags.AllBlockTags.CASING.tag).reinforced().build());
         return r;
     }
