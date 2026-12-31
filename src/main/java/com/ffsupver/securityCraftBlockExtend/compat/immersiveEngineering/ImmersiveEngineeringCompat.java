@@ -25,17 +25,21 @@ import com.ffsupver.securityCraftBlockExtend.dataGen.SCBEBlockModelData;
 import com.ffsupver.securityCraftBlockExtend.dataGen.SCBEBlockTagData;
 import com.ffsupver.securityCraftBlockExtend.registeries.SCBEBlocks;
 import com.mojang.datafixers.util.Pair;
+import net.geforcemods.securitycraft.api.IReinforcedBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.BaseReinforcedBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedFallingBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedSlabBlock;
 import net.geforcemods.securitycraft.blocks.reinforced.ReinforcedStairsBlock;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -45,9 +49,7 @@ import net.minecraftforge.registries.RegisterEvent;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.*;
-import java.util.function.BiFunction;
-import java.util.function.Supplier;
-import java.util.function.UnaryOperator;
+import java.util.function.*;
 
 import static com.ffsupver.securityCraftBlockExtend.compat.immersiveEngineering.ImmersiveEngineeringCompatBlockEntities.*;
 
@@ -161,21 +163,23 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
     public static final Map<MetalScaffoldingType,ReinforcedBlockEntry> STEEL_SCAFFOLDING = new HashMap<>();
     public static final Map<MetalScaffoldingType,ReinforcedBlockEntry> ALU_SCAFFOLDING = new HashMap<>();
     private static void registerMetalScaffoldings(String metal, Map<MetalScaffoldingType,ReinforcedBlockEntry> map, Map<MetalScaffoldingType, IEBlocks.BlockEntry<ScaffoldingBlock>> originalMap){
-        for(MetalScaffoldingType type : MetalScaffoldingType.values()) {
+        for (MetalScaffoldingType type : MetalScaffoldingType.values()) {
             String originalName = metal + "_scaffolding_" + type.name().toLowerCase(Locale.ENGLISH);
             String name = "reinforced_" + originalName;
             IEBlocks.BlockEntry<ScaffoldingBlock> original = originalMap.get(type);
-            RegistryObject<ReinforcedScaffoldingBlock> reinforcedScaffolding = SCBEBlocks.registerBlock(
-                    name,p->new ReinforcedScaffoldingBlock(p,original::get),
-                    SCBEBlocks.reinforcedCopySupplier(original::get,UnaryOperator.identity()),SCBEBlocks.BLOCKS
+
+            RegistryObject<ReinforcedScaffoldingBlock> reinforcedScaffolding = registerReinforcedDevice(
+                    name,
+                    p -> new ReinforcedScaffoldingBlock(p, original::get),
+                    SCBEBlocks.reinforcedCopySupplier(original::get, UnaryOperator.identity()),
+                    true,
+                    reg -> blockModelData.add(new SCBEBlockModelData(
+                            name, reg, "block/reinforced_cube_bottom_top",
+                            Map.of("parentId", original.getId()),
+                            "minecraft:cutout",
+                            SCBEBlockModelData.BlockType.SIMPLE))
             );
-            SCBEBlocks.registerReinforcedTintBlock(reinforcedScaffolding);
-            SCBEBlocks.registerReinforcedBlockMapping(reinforcedScaffolding,reinforcedScaffolding);
-            blockModelData.add(new SCBEBlockModelData(name,reinforcedScaffolding,"block/reinforced_cube_bottom_top",Map.of("parentId",original.getId()),"minecraft:cutout", SCBEBlockModelData.BlockType.SIMPLE));
-            blockLootData.add(SCBEBlockLootData.dropSelf(reinforcedScaffolding));
-            blockTagData.add(SCBEBlockTagData.mineWithPickaxe(reinforcedScaffolding::get));
-            creativeTabItems.add(reinforcedScaffolding::get);
-            map.put(type, new ReinforcedBlockEntry(original,reinforcedScaffolding));
+            map.put(type, new ReinforcedBlockEntry(original, reinforcedScaffolding));
         }
     }
 
@@ -210,15 +214,14 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
     public static final RegistryObject<ReinforcedCapacitorBlock> REINFORCED_CAPACITOR_MV = registerReinforcedCapacitor("reinforced_capacitor_mv",IEBlocks.MetalDevices.CAPACITOR_MV,()->REINFORCED_CAPACITOR_MV_ENTITY,IEServerConfig.MACHINES.mvCapConfig);
     public static final RegistryObject<ReinforcedCapacitorBlock> REINFORCED_CAPACITOR_LV = registerReinforcedCapacitor("reinforced_capacitor_lv",IEBlocks.MetalDevices.CAPACITOR_LV,()->REINFORCED_CAPACITOR_LV_ENTITY,IEServerConfig.MACHINES.lvCapConfig);
     private static RegistryObject<ReinforcedCapacitorBlock> registerReinforcedCapacitor(String name, IEBlocks.BlockEntry<IEEntityBlock<CapacitorBlockEntity>> originalBlock,Supplier<RegistryObject<BlockEntityType<ReinforcedCapacitorBlockEntity>>> entityType,IEServerConfig.Machines.CapacitorConfig capConfig){
-        RegistryObject<ReinforcedCapacitorBlock> reinforcedCapacitorBlock = SCBEBlocks.registerBlock(
-                name,p->new ReinforcedCapacitorBlock(originalBlock::get,entityType.get(),p),
-                SCBEBlocks.reinforcedCopySupplier(originalBlock::get,UnaryOperator.identity()),SCBEBlocks.BLOCKS,
-                reg->()->new BlockItemCapacitor(reg.get(),capConfig));
-        SCBEBlocks.registerReinforcedTintBlock(reinforcedCapacitorBlock);
-        SCBEBlocks.registerReinforcedBlockMapping(reinforcedCapacitorBlock,reinforcedCapacitorBlock);
-        blockTagData.add(SCBEBlockTagData.mineWithPickaxe(reinforcedCapacitorBlock::get));
-        creativeTabItems.add(reinforcedCapacitorBlock::get);
-        return reinforcedCapacitorBlock;
+        return registerReinforcedDevice(
+                name,
+                p -> new ReinforcedCapacitorBlock(originalBlock::get, entityType.get(), p),
+                SCBEBlocks.reinforcedCopySupplier(originalBlock::get, UnaryOperator.identity()),
+                reg -> () -> new BlockItemCapacitor(reg.get(), capConfig),
+                false,
+                null
+        );
     }
     public static final Map<Pair<String,Boolean>,RegistryObject<ReinforcedConnectorBlock<?>>> REINFORCED_ENERGY_CONNECTORS = new HashMap<>();
     private static void registerReinforcedConnectors(){
@@ -231,18 +234,18 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
     }
     private static RegistryObject<ReinforcedConnectorBlock<?>> registerReinforcedConnector(String type, boolean relay, Supplier<RegistryObject<BlockEntityType<ReinforcedConnectorBlockEntity>>> entityType){
         String name = "reinforced_connector_" + type.toLowerCase(Locale.US) + (relay ? "_relay" : "");
-        IEBlocks.BlockEntry<BasicConnectorBlock<?>> originalBlock = IEBlocks.Connectors.getEnergyConnector(type, relay);
-        RegistryObject<ReinforcedConnectorBlock<?>> reg = SCBEBlocks.registerBlock(
-                name,p->new ReinforcedConnectorBlock<>(p,entityType.get(), originalBlock::get),
-                SCBEBlocks.reinforcedCopySupplier(originalBlock::get,UnaryOperator.identity()),SCBEBlocks.BLOCKS,
-                r->()->new BlockItemIE(r.get())
+        IEBlocks.BlockEntry<BasicConnectorBlock<?>> originalBlock =
+                IEBlocks.Connectors.getEnergyConnector(type, relay);
+
+        RegistryObject<ReinforcedConnectorBlock<?>> reg = registerReinforcedDevice(
+                name,
+                p -> new ReinforcedConnectorBlock<>(p, entityType.get(), originalBlock::get),
+                SCBEBlocks.reinforcedCopySupplier(originalBlock::get, UnaryOperator.identity()),
+                r -> () -> new BlockItemIE(r.get()),
+                true,
+                null
         );
-        SCBEBlocks.registerReinforcedTintBlock(reg);
-        SCBEBlocks.registerReinforcedBlockMapping(reg,reg);
-        blockTagData.add(SCBEBlockTagData.mineWithPickaxe(reg::get));
-        blockLootData.add(SCBEBlockLootData.dropSelf(reg));
-        creativeTabItems.add(reg::get);
-        REINFORCED_ENERGY_CONNECTORS.put(Pair.of(type,relay), reg);
+        REINFORCED_ENERGY_CONNECTORS.put(Pair.of(type, relay), reg);
         return reg;
     }
 
@@ -288,6 +291,9 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
 
         registerStairs(TREATED_WOODS.values(),(f,originalStair)->registerSimpleStair(reinforcedName(originalStair), originalStair, false));
 
+        registerStairs(ALU_SCAFFOLDING.values(),(f,originalStair)->registerSimpleStair(reinforcedName(originalStair), originalStair, true,"minecraft:cutout"));
+        registerStairs(STEEL_SCAFFOLDING.values(),(f,originalStair)->registerSimpleStair(reinforcedName(originalStair), originalStair, true,"minecraft:cutout"));
+
         // slabs
         registerSlabs(stoneDecorationsBaseBlocks.keySet(),(f,originalSlab)-> registerVariantSlab(
                 reinforcedName(originalSlab),originalSlab,
@@ -306,6 +312,9 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
         registerSlabs(SHEETMETAL_COLORED.values(),(f,originalSlab)-> registerSimpleSlab(reinforcedName(originalSlab), originalSlab, true));
         registerSlabs(METAL_SHEETMETALS.values(),(f,originalSlab)-> registerSimpleSlab(reinforcedName(originalSlab), originalSlab, true));
         registerSlabs(METAL_STORAGES.values(),(f,originalSlab)-> registerSimpleSlab(reinforcedName(originalSlab), originalSlab, true));
+
+        registerSlabs(ALU_SCAFFOLDING.values(),(rf,originalSlab)->registerSimpleSlab(reinforcedName(originalSlab), originalSlab, true,"minecraft:cutout"));
+        registerSlabs(STEEL_SCAFFOLDING.values(),(rf,originalSlab)->registerSimpleSlab(reinforcedName(originalSlab), originalSlab, true,"minecraft:cutout"));
 
         populated = true;
     }
@@ -407,10 +416,13 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
         );
         return reinforcedStair;
     }
-    private static RegistryObject<ReinforcedStairsBlock> registerSimpleStair(String name, IEBlocks.BlockEntry<IEStairsBlock> originalStair,boolean pickaxe) {
+    private static RegistryObject<ReinforcedStairsBlock> registerSimpleStair(String name, IEBlocks.BlockEntry<IEStairsBlock> originalStair,boolean pickaxe,String renderType) {
         RegistryObject<ReinforcedStairsBlock> reinforcedStair = registerStair(name, originalStair, pickaxe);
-        blockModelData.add(new SCBEBlockModelData(name,reinforcedStair,"不使用",Map.of("parentId",originalStair.getId()), SCBEBlockModelData.BlockType.STAIRS));
+        blockModelData.add(new SCBEBlockModelData(name,reinforcedStair,"不使用",Map.of("parentId",originalStair.getId()),renderType,SCBEBlockModelData.BlockType.STAIRS));
         return reinforcedStair;
+    }
+    private static RegistryObject<ReinforcedStairsBlock> registerSimpleStair(String name, IEBlocks.BlockEntry<IEStairsBlock> originalStair,boolean pickaxe) {
+        return registerSimpleStair(name, originalStair, pickaxe, null);
     }
     private static RegistryObject<ReinforcedStairsBlock> registerVariantStair(String name, IEBlocks.BlockEntry<IEStairsBlock> originalStair,boolean pickaxe,int variantCount,Map<String, ResourceLocation> textures) {
         RegistryObject<ReinforcedStairsBlock> reinforcedStair = registerStair(name, originalStair, pickaxe);
@@ -455,6 +467,42 @@ public class ImmersiveEngineeringCompat implements SCBEModCompat {
             blockModelData.add(new SCBEBlockModelData(name+i,reinforcedSlab,"不使用",texturesV, SCBEBlockModelData.BlockType.SLAB));
         }
         return reinforcedSlab;
+    }
+
+    private static <B extends Block & IReinforcedBlock> RegistryObject<B> registerReinforcedDevice(
+            String name,
+            Function<BlockBehaviour.Properties, ? extends B> constructor,
+            Supplier<BlockBehaviour.Properties> properties,
+            Function<RegistryObject<B>, Supplier<BlockItem>> itemConstructor,
+            boolean addLoot,
+            Consumer<RegistryObject<B>> postRegister) {
+
+        RegistryObject<B> reg = SCBEBlocks.registerBlock(
+                name, constructor, properties, SCBEBlocks.BLOCKS, itemConstructor);
+
+        SCBEBlocks.registerReinforcedTintBlock(reg);
+        SCBEBlocks.registerReinforcedBlockMapping(reg, reg);
+        blockTagData.add(SCBEBlockTagData.mineWithPickaxe(reg::get));
+        if (addLoot) {
+            blockLootData.add(SCBEBlockLootData.dropSelf(reg));
+        }
+        if (postRegister != null) {
+            postRegister.accept(reg);
+        }
+        creativeTabItems.add(reg::get);
+        return reg;
+    }
+
+    private static <B extends Block & IReinforcedBlock> RegistryObject<B> registerReinforcedDevice(
+            String name,
+            Function<BlockBehaviour.Properties, ? extends B> constructor,
+            Supplier<BlockBehaviour.Properties> properties,
+            boolean addLoot,
+            Consumer<RegistryObject<B>> postRegister) {
+        return registerReinforcedDevice(
+                name, constructor, properties,
+                reg -> () -> new BlockItem(reg.get(), new Item.Properties()),
+                addLoot, postRegister);
     }
 
     private static String reinforcedName(IEBlocks.BlockEntry<? extends Block> original){

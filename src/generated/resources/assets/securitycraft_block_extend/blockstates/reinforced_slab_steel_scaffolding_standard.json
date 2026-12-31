@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "securitycraft_block_extend:block/reinforced_slab_steel_scaffolding_standard"
+    },
+    "type=double": {
+      "model": "securitycraft_block_extend:block/reinforced_slab_steel_scaffolding_standard_double"
+    },
+    "type=top": {
+      "model": "securitycraft_block_extend:block/reinforced_slab_steel_scaffolding_standard_top"
+    }
+  }
+}

@@ -240,16 +240,27 @@ public class SCBEBlockStateProvider extends BlockStateProvider {
             ResourceLocation top    = tex.getOrDefault("top",    side);
 
             String modelName = data.name();
+            String renderType = data.renderType();
 
-            straightModels.add(models()
+            ModelBuilder<BlockModelBuilder> straightModel = models()
                     .withExistingParent(modelName, securitycraftLoc("block/reinforced_stairs"))
-                    .texture("bottom", bottom).texture("top", top).texture("side", side));
-            innerModels.add(models()
+                    .texture("bottom", bottom).texture("top", top).texture("side", side);
+            ModelBuilder<BlockModelBuilder> innerModel = models()
                     .withExistingParent(modelName + "_inner", securitycraftLoc("block/reinforced_inner_stairs"))
-                    .texture("bottom", bottom).texture("top", top).texture("side", side));
-            outerModels.add(models()
+                    .texture("bottom", bottom).texture("top", top).texture("side", side);
+            ModelBuilder<BlockModelBuilder> outerModel = models()
                     .withExistingParent(modelName + "_outer", securitycraftLoc("block/reinforced_outer_stairs"))
-                    .texture("bottom", bottom).texture("top", top).texture("side", side));
+                    .texture("bottom", bottom).texture("top", top).texture("side", side);
+
+            if (renderType != null){
+                straightModel.renderType(renderType);
+                innerModel.renderType(renderType);
+                outerModel.renderType(renderType);
+            }
+
+            straightModels.add(straightModel);
+            innerModels.add(innerModel);
+            outerModels.add(outerModel);
         }
 
         // forAllStatesExcept 返回 ConfiguredModel[]，可一次给一个状态挂多个模型
