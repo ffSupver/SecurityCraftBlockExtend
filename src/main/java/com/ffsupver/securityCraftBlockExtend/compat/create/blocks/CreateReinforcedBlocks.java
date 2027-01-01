@@ -8,6 +8,8 @@ import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedEnca
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedEncasedCogwheelBlock.ReinforcedEncasedCogwheelBlockEntity;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedEncasedShaft.ReinforcedEncasedShaft;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedEncasedShaft.ReinforcedEncasedShaftEntity;
+import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedGantryShaft.ReinforcedGantryCarriageBlock;
+import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedGantryShaft.ReinforcedGantryCarriageBlockEntity;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedTrack.ReinforcedTrack;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedTrack.ReinforcedTrackBlockItem;
 import com.ffsupver.securityCraftBlockExtend.compat.create.blocks.reinforcedTrack.ReinforcedTrackEntity;
@@ -20,6 +22,8 @@ import com.simibubi.create.AllSpriteShifts;
 import com.simibubi.create.AllTags;
 import com.simibubi.create.Create;
 import com.simibubi.create.api.stress.BlockStressValues;
+import com.simibubi.create.content.contraptions.gantry.GantryCarriageRenderer;
+import com.simibubi.create.content.contraptions.gantry.GantryCarriageVisual;
 import com.simibubi.create.content.decoration.RoofBlockCTBehaviour;
 import com.simibubi.create.content.decoration.encasing.CasingBlock;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
@@ -314,6 +318,20 @@ public class CreateReinforcedBlocks {
             .visual(() -> EncasedCogVisual::large, false)
             .validBlocks(REINFORCED_ANDESITE_LARGE_COGWHEEL,REINFORCED_BRASS_LARGE_COGWHEEL)
             .renderer(() -> EncasedCogRenderer::large)
+            .register();
+    public static final BlockEntry<ReinforcedGantryCarriageBlock> REINFORCED_GANTRY_CARRIAGE = REGISTRATE
+            .block("reinforced_gantry_carriage",ReinforcedGantryCarriageBlock::new)
+            .properties(p->SCBEBlocks.reinforcedCopy(AllBlocks.GANTRY_CARRIAGE.get(),UnaryOperator.identity()).noOcclusion())
+            .setData(ProviderType.BLOCKSTATE,NonNullBiConsumer.noop())
+            .setData(ProviderType.LOOT,NonNullBiConsumer.noop())
+            .setData(ProviderType.LANG,NonNullBiConsumer.noop())
+            .item().setData(ProviderType.ITEM_MODEL, NonNullBiConsumer.noop()) // No item model data
+            .build()
+            .register();
+    public static final BlockEntityEntry<ReinforcedGantryCarriageBlockEntity> REINFORCED_GANTRY_CARRIAGE_ENTITY = REGISTRATE.blockEntity("reinforced_gantry_pinion",ReinforcedGantryCarriageBlockEntity::new)
+            .visual(() -> GantryCarriageVisual::new)
+            .validBlock(REINFORCED_GANTRY_CARRIAGE)
+            .renderer(() -> GantryCarriageRenderer::new)
             .register();
 
     public static final Map<WeatheringCopper.WeatherState, Map<CopperBlockSet.Variant<? extends Block>, BlockEntry<? extends Block>>> REINFORCED_COPPER_SHINGLES = registerCopperShingles(AllBlocks.COPPER_SHINGLES,false, AllSpriteShifts.COPPER_SHINGLES::get,"copper_roof_top");
@@ -716,6 +734,7 @@ public class CreateReinforcedBlocks {
         // extra reinforced mapping
         SCBEBlocks.registerReinforcedBlockMapping(REINFORCED_MECHANICAL_PISTON_BLOCK,REINFORCED_MECHANICAL_PISTON_BLOCK);
         SCBEBlocks.registerReinforcedBlockMapping(REINFORCED_STICKY_MECHANICAL_PISTON_BLOCK,REINFORCED_STICKY_MECHANICAL_PISTON_BLOCK);
+        SCBEBlocks.registerReinforcedBlockMapping(REINFORCED_GANTRY_CARRIAGE,REINFORCED_GANTRY_CARRIAGE);
 
         REGISTRATE.registerEventListeners(modEventBus);
     }
@@ -899,6 +918,7 @@ public class CreateReinforcedBlocks {
                 new SCBEBlockTagData.Builder(REINFORCED_COPPER_BARS).pickaxe().add(AllTags.AllBlockTags.FAN_TRANSPARENT.tag).reinforced().build(),
                 SCBEBlockTagData.mineWithPickaxe(REINFORCED_MECHANICAL_PISTON_BLOCK::get),
                 SCBEBlockTagData.mineWithPickaxe(REINFORCED_STICKY_MECHANICAL_PISTON_BLOCK::get),
+                new SCBEBlockTagData.Builder(REINFORCED_GANTRY_CARRIAGE::get).pickaxe().add(BlockTags.MINEABLE_WITH_AXE).reinforced().build(),
                 new SCBEBlockTagData.Builder(REINFORCED_TRACK).pickaxe().reinforced().add(AllTags.AllBlockTags.TRACKS.tag).build()
         ));
         return blockTagData;
@@ -1011,7 +1031,8 @@ public class CreateReinforcedBlocks {
         creativeTabItems.addAll(List.of(
                 REINFORCED_STICKY_MECHANICAL_PISTON_BLOCK::get,
                 REINFORCED_MECHANICAL_PISTON_BLOCK::get,
-                REINFORCED_TRACK::get
+                REINFORCED_TRACK::get,
+                REINFORCED_GANTRY_CARRIAGE::get
         ));
         addCopperToCreativeTab(REINFORCED_COPPER_SHINGLES);
         addCopperToCreativeTab(REINFORCED_WAXED_COPPER_SHINGLES);

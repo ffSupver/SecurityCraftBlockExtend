@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "axis_along_first=false,facing=down": {
+      "model": "securitycraft_block_extend:block/reinforced_gantry_carriage/horizontal",
+      "x": 270,
+      "y": 90
+    },
+    "axis_along_first=false,facing=east": {
+      "model": "securitycraft_block_extend:block/reinforced_gantry_carriage/horizontal",
+      "y": 270
+    },
+    "axis_along_first=false,facing=north": {
+      "model": "securitycraft_block_extend:block/reinforced_gantry_carriage/vertical",
+      "y": 180
+    },
+    "axis_along_first=false,facing=south": {
+      "model": "securitycraft_block_extend:block/reinforced_gantry_carriage/vertical"
+    },
+    "axis_along_first=false,facing=up": {
+      "model": "securitycraft_block_extend:block/reinforced_gantry_carriage/horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis_along_first=false,facing=west": {
+      "model": "securitycraft_block_extend:block/reinforced_gantry_carriage/horizontal",
+      "y": 90
+    },
+    "axis_along_first=true,facing=down": {
+      "model": "securitycraft_block_extend:block/reinforced_gantry_carriage/horizontal",
+      "x": 270
+    },
+    "axis_along_first=true,facing=east": {
+      "model": "securitycraft_block_extend:block/reinforced_gantry_carriage/vertical",
+      "y": 270
+    },
+    "axis_along_first=true,facing=north": {
+      "model": "securitycraft_block_extend:block/reinforced_gantry_carriage/horizontal",
+      "y": 180
+    },
+    "axis_along_first=true,facing=south": {
+      "model": "securitycraft_block_extend:block/reinforced_gantry_carriage/horizontal"
+    },
+    "axis_along_first=true,facing=up": {
+      "model": "securitycraft_block_extend:block/reinforced_gantry_carriage/horizontal",
+      "x": 90
+    },
+    "axis_along_first=true,facing=west": {
+      "model": "securitycraft_block_extend:block/reinforced_gantry_carriage/vertical",
+      "y": 90
+    }
+  }
+}

@@ -8,6 +8,8 @@
     "BasePressurePlateBlockAccessor",
     "ButtonBlockAccessor",
     "CeilingHangingSignBlockMixin",
+    "ContraptionMixin",
+    "GantryShaftBlockEntityMixin",
     "LanternBlockMixin",
     "LinearActuatorBlockEntityAccessor",
     "PlacementInfoAccessor",
